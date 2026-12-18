@@ -20,5 +20,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This licence covers the code in code/ and configs/ only. configs/deimv2/torchvision_compat.patch
-modifies DEIMv2 (https://github.com/Intellindust-AI-Lab/DEIMv2) and is subject to DEIMv2's licence.
+
