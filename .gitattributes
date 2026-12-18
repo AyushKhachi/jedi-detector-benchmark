@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.pbs text eol=lf
+*.patch -text
+*.png binary
+*.pdf binary
