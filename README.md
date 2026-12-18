@@ -114,7 +114,9 @@ because of overflow in the layer norms.
 
 ## Licences
 
-* Code: MIT (`LICENSE`).
+* Code: MIT (`LICENSE`), covering the files in `code/` and `configs/`, with one exception:
+  `configs/deimv2/torchvision_compat.patch` modifies [DEIMv2](https://github.com/Intellindust-AI-Lab/DEIMv2)
+  and is subject to DEIMv2's licence.
 * Results and predictions: CC BY-NC-SA 4.0 (`LICENSE-results`), the same licence as the J-EDI dataset they
   derive from.
 * Third-party models keep their own licences. In particular, DEIMv2 and its weights are released for

@@ -10,6 +10,7 @@ authors:
     affiliation: "Jaypee University of Information Technology"
 license: MIT
 date-released: 2026-12-18
+version: 1.0.1
 references:
   - type: dataset
     title: "J-EDI Organism Detection Dataset (JODD)"
