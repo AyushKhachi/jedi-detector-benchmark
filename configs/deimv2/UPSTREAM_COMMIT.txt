@@ -1,0 +1,2 @@
+https://github.com/Intellindust-AI-Lab/DEIMv2 @ bb2376066a688acf22d3b267aec7bf36a9174cf7
+Apply: cp jedi_m.yml <DEIMv2>/configs/deimv2/ && (cd <DEIMv2> && git apply torchvision_compat.patch)

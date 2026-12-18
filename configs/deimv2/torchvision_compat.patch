@@ -1,0 +1,32 @@
+diff --git a/engine/data/transforms/__init__.py b/engine/data/transforms/__init__.py
+index 5567d6b..4fe24b8 100644
+--- a/engine/data/transforms/__init__.py
++++ b/engine/data/transforms/__init__.py
+@@ -3,6 +3,19 @@ Copied from RT-DETR (https://github.com/lyuwenyu/RT-DETR)
+ Copyright(c) 2023 lyuwenyu. All Rights Reserved.
+ """
+ 
++# --- compatibility shim (J-EDI benchmark): torchvision >= 0.21 renamed the private Transform hooks
++# _transform -> transform and _get_params -> make_params. Subclasses written for the old API define the
++# old names only; route the new names to them.
++import torchvision.transforms.v2 as _T2
++def _install_tv_compat(cls):
++    for sub in list(cls.__subclasses__()):
++        d = sub.__dict__
++        if "_transform" in d and "transform" not in d:
++            sub.transform = lambda self, inpt, params: self._transform(inpt, params)
++        if "_get_params" in d and "make_params" not in d:
++            sub.make_params = lambda self, flat_inputs: self._get_params(flat_inputs)
++        _install_tv_compat(sub)
++
+ 
+ from ._transforms import (
+     EmptyTransform,
+@@ -19,4 +32,5 @@ from ._transforms import (
+     ConvertPILImage,
+ )
+ from .container import Compose
+-from .mosaic import Mosaic
+\ No newline at end of file
++from .mosaic import Mosaic
++_install_tv_compat(_T2.Transform)

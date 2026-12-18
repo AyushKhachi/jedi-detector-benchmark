@@ -1,0 +1,191 @@
+{
+ "model": "RetinaNet R50-FPN v2 (tuned)",
+ "family": "torchvision",
+ "test": {
+  "model": "RetinaNet R50-FPN v2 (tuned)",
+  "split": "test",
+  "AP": 0.4365405958174808,
+  "AP50": 0.6028445302788267,
+  "AP75": 0.4844081699263716,
+  "APs": 0.23680868612724065,
+  "APm": 0.44062194528614135,
+  "APl": 0.4983332121299529,
+  "AR1": 0.5765252519721918,
+  "AR10": 0.6986936251630302,
+  "AR100": 0.7093514804145978,
+  "ARs": 0.4541993501715231,
+  "ARm": 0.7238194307075068,
+  "ARl": 0.7622742473712023,
+  "AP_rare": 0.34506633950738663,
+  "AP_common": 0.47547348903915165,
+  "AP_frequent": 0.5023119254969395,
+  "AP50_rare": 0.4522119259194695,
+  "AP50_common": 0.647892906428696,
+  "AP50_frequent": 0.7416527745421357,
+  "AP_organisms_only": 0.4365987270421324,
+  "AP50_organisms_only": 0.5976232781603985,
+  "P@bestF1_macro": 0.7757101112028281,
+  "R@bestF1_macro": 0.489669270160881,
+  "F1_macro": 0.600359717098546,
+  "P@bestF1_micro": 0.8011747430249633,
+  "R@bestF1_micro": 0.6004842615012107,
+  "F1_micro": 0.6864620025298779,
+  "best_conf_threshold": 0.45,
+  "num_detections": 242932,
+  "tide": {
+   "main": {
+    "Cls": 16.207897005926434,
+    "Loc": 1.6684738332630218,
+    "Both": 0.5083137686315311,
+    "Dupe": 0.10591845938066768,
+    "Bkg": 0.8693169238563172,
+    "Miss": 2.072240233820729
+   },
+   "special": {
+    "FalsePos": 33.329337676843615,
+    "FalseNeg": 4.115208348894193
+   }
+  }
+ },
+ "valid": {
+  "model": "RetinaNet R50-FPN v2 (tuned)",
+  "split": "valid",
+  "AP": 0.4274154295837621,
+  "AP50": 0.5826559841554437,
+  "AP75": 0.4788761045508761,
+  "APs": 0.29476573918583315,
+  "APm": 0.3792389584809967,
+  "APl": 0.632872665582471,
+  "AR1": 0.5420861587334537,
+  "AR10": 0.6626075680565058,
+  "AR100": 0.684257345917514,
+  "ARs": 0.5131022266316384,
+  "ARm": 0.6597435497009849,
+  "ARl": 0.7908719226082641,
+  "AP_rare": 0.34073886107691825,
+  "AP_common": 0.4776792270879354,
+  "AP_frequent": 0.4683405494866662,
+  "AP50_rare": 0.45495664770081695,
+  "AP50_common": 0.6229251596931287,
+  "AP50_frequent": 0.6970043743316257,
+  "AP_organisms_only": 0.42814475120139184,
+  "AP50_organisms_only": 0.5773408304632536,
+  "P@bestF1_macro": 0.8102523859333584,
+  "R@bestF1_macro": 0.48123979812841045,
+  "F1_macro": 0.6038374821772275,
+  "P@bestF1_micro": 0.7982243744955609,
+  "R@bestF1_micro": 0.5581264108352144,
+  "F1_micro": 0.6569246092798655,
+  "best_conf_threshold": 0.45,
+  "num_detections": 84195,
+  "tide": {
+   "main": {
+    "Cls": 14.398255771488564,
+    "Loc": 2.136512442279063,
+    "Both": 0.49229159558182545,
+    "Dupe": 0.16781800974850114,
+    "Bkg": 0.9131724281725724,
+    "Miss": 1.838372325183144
+   },
+   "special": {
+    "FalsePos": 33.953112832875036,
+    "FalseNeg": 3.6584714004466434
+   }
+  }
+ },
+ "efficiency": {
+  "params_M": 36.72604,
+  "flops_input": "480x640 (short 480 / long 640)",
+  "gflops": 127.22700288,
+  "gpu_load_before_benchmark": [
+   {
+    "index": 4,
+    "util_pct": 0,
+    "mem_used_MB": 1798,
+    "mem_total_MB": 81920
+   }
+  ],
+  "fp32": {
+   "precision": "fp32",
+   "latency_ms_mean": 10.157245257869363,
+   "latency_ms_std": 0.34292061251500194,
+   "latency_ms_median": 10.104596614837646,
+   "latency_ms_p95": 10.593225900083779,
+   "fps": 98.45189070582364,
+   "peak_gpu_mem_MB": 213.50537109375,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "fp16": {
+   "precision": "fp16",
+   "latency_ms_mean": 11.162806572392583,
+   "latency_ms_std": 1.0539397711011687,
+   "latency_ms_median": 10.963727720081806,
+   "latency_ms_p95": 13.150449004024265,
+   "fps": 89.5832059361452,
+   "peak_gpu_mem_MB": 246.3134765625,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+ },
+ "training": {
+  "model": "retinanet_tuned",
+  "recipe": {
+   "epochs": 36,
+   "batch": 8,
+   "opt": "sgd",
+   "lr": 0.01,
+   "ref_bs": 16,
+   "wd": 0.0001,
+   "milestones": [
+    28,
+    33
+   ],
+   "clip": 0.0,
+   "warmup": 500,
+   "aug": "strong",
+   "no_aug_last": 0,
+   "ema": 0.9999
+  },
+  "lr": 0.005,
+  "total_batch": 8,
+  "world_size": 1,
+  "epochs_run": 36,
+  "best_epoch": 31,
+  "best_val_AP": 0.42730467288837815,
+  "train_hours": 0.6909159587489234,
+  "amp": true,
+  "resumed": false,
+  "train_min_sizes": [
+   352,
+   384,
+   416,
+   448,
+   480
+  ],
+  "augmentation": "horizontal flip + multi-scale (short side 352-480) + photometric distort, zoom-out (<=1.5x), random crop (50-100 %) for epochs 1-36",
+  "ema_decay": 0.9999,
+  "lr_scaling": "linear",
+  "framework": "torchvision",
+  "gpus": 1,
+  "wall_hours_incl_setup": 0.6926247721248203,
+  "train_segments": 1,
+  "checkpoint": "retinanet_tuned",
+  "hardware": "1 x NVIDIA A100-SXM4-80GB (shared node, RU cluster)"
+ },
+ "system": {
+  "python": "3.11.17",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpus": [
+   "NVIDIA A100-SXM4-80GB"
+  ],
+  "torchvision": "0.21.0+cu124",
+  "ultralytics": "8.4.183",
+  "transformers": "5.20.2",
+  "numpy": "2.4.6"
+ },
+ "smoke_test": false,
+ "pipeline_hours_this_job": 0.7321567501624425
+}

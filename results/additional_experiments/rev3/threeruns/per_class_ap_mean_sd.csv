@@ -1,0 +1,281 @@
+model,name,mean,std
+D-FINE-M,comb-jelly,70.6,2.0
+D-FINE-M,coral/sea-anemone,54.4,0.2
+D-FINE-M,crab,64.9,0.2
+D-FINE-M,crinoid,37.3,2.1
+D-FINE-M,fish,68.5,0.3
+D-FINE-M,jellyfish,72.5,1.5
+D-FINE-M,machine,59.5,0.7
+D-FINE-M,octopus,38.6,5.0
+D-FINE-M,ragworm,18.0,5.9
+D-FINE-M,ray,48.8,3.2
+D-FINE-M,sea-cucumber,64.4,0.8
+D-FINE-M,sea-spider,42.9,3.6
+D-FINE-M,shark,24.0,1.2
+D-FINE-M,shrimp,41.9,1.4
+D-FINE-M,sponge,69.0,0.7
+D-FINE-M,squat-lobster,33.4,1.6
+D-FINE-M,squid,50.8,5.2
+D-FINE-M,starfish,49.4,0.5
+D-FINE-M,tunicate,42.6,7.7
+D-FINE-M,urchin,53.6,5.7
+DEIMv2-M,comb-jelly,75.6,1.4
+DEIMv2-M,coral/sea-anemone,61.1,0.3
+DEIMv2-M,crab,67.9,0.5
+DEIMv2-M,crinoid,44.2,0.8
+DEIMv2-M,fish,72.4,0.6
+DEIMv2-M,jellyfish,78.4,0.6
+DEIMv2-M,machine,66.9,0.5
+DEIMv2-M,octopus,48.9,2.4
+DEIMv2-M,ragworm,24.2,3.0
+DEIMv2-M,ray,54.0,3.0
+DEIMv2-M,sea-cucumber,68.2,0.9
+DEIMv2-M,sea-spider,54.8,2.5
+DEIMv2-M,shark,30.8,3.3
+DEIMv2-M,shrimp,46.7,0.7
+DEIMv2-M,sponge,75.5,0.3
+DEIMv2-M,squat-lobster,38.9,2.0
+DEIMv2-M,squid,54.7,3.9
+DEIMv2-M,starfish,53.9,0.2
+DEIMv2-M,tunicate,60.1,12.5
+DEIMv2-M,urchin,60.3,4.3
+Deformable DETR R50,comb-jelly,55.0,2.0
+Deformable DETR R50,coral/sea-anemone,42.9,1.1
+Deformable DETR R50,crab,51.3,1.6
+Deformable DETR R50,crinoid,22.0,0.2
+Deformable DETR R50,fish,50.4,1.7
+Deformable DETR R50,jellyfish,60.9,2.1
+Deformable DETR R50,machine,37.2,1.6
+Deformable DETR R50,octopus,20.3,3.8
+Deformable DETR R50,ragworm,17.8,11.1
+Deformable DETR R50,ray,25.8,7.7
+Deformable DETR R50,sea-cucumber,43.6,1.8
+Deformable DETR R50,sea-spider,40.2,5.6
+Deformable DETR R50,shark,15.0,2.5
+Deformable DETR R50,shrimp,28.9,2.1
+Deformable DETR R50,sponge,48.7,0.7
+Deformable DETR R50,squat-lobster,19.3,1.7
+Deformable DETR R50,squid,36.9,2.0
+Deformable DETR R50,starfish,30.6,1.0
+Deformable DETR R50,tunicate,9.9,7.8
+Deformable DETR R50,urchin,41.5,1.7
+FCOS R50-FPN,comb-jelly,58.8,1.5
+FCOS R50-FPN,coral/sea-anemone,48.1,0.7
+FCOS R50-FPN,crab,60.3,0.5
+FCOS R50-FPN,crinoid,30.7,1.4
+FCOS R50-FPN,fish,63.3,0.5
+FCOS R50-FPN,jellyfish,69.6,0.7
+FCOS R50-FPN,machine,47.9,0.2
+FCOS R50-FPN,octopus,33.7,2.0
+FCOS R50-FPN,ragworm,8.9,11.6
+FCOS R50-FPN,ray,36.6,0.7
+FCOS R50-FPN,sea-cucumber,61.8,0.3
+FCOS R50-FPN,sea-spider,51.1,1.5
+FCOS R50-FPN,shark,22.3,2.6
+FCOS R50-FPN,shrimp,37.1,0.8
+FCOS R50-FPN,sponge,64.3,1.0
+FCOS R50-FPN,squat-lobster,27.9,2.1
+FCOS R50-FPN,squid,46.0,0.3
+FCOS R50-FPN,starfish,43.7,0.2
+FCOS R50-FPN,tunicate,33.3,9.0
+FCOS R50-FPN,urchin,51.5,1.2
+Faster R-CNN R50-FPN v2,comb-jelly,59.5,2.2
+Faster R-CNN R50-FPN v2,coral/sea-anemone,48.5,0.6
+Faster R-CNN R50-FPN v2,crab,60.9,1.0
+Faster R-CNN R50-FPN v2,crinoid,30.8,1.2
+Faster R-CNN R50-FPN v2,fish,65.2,0.7
+Faster R-CNN R50-FPN v2,jellyfish,66.5,1.3
+Faster R-CNN R50-FPN v2,machine,49.5,0.7
+Faster R-CNN R50-FPN v2,octopus,37.7,0.5
+Faster R-CNN R50-FPN v2,ragworm,6.6,3.6
+Faster R-CNN R50-FPN v2,ray,45.7,3.0
+Faster R-CNN R50-FPN v2,sea-cucumber,60.6,1.6
+Faster R-CNN R50-FPN v2,sea-spider,53.1,3.5
+Faster R-CNN R50-FPN v2,shark,20.4,2.0
+Faster R-CNN R50-FPN v2,shrimp,38.8,0.6
+Faster R-CNN R50-FPN v2,sponge,61.7,0.8
+Faster R-CNN R50-FPN v2,squat-lobster,27.6,2.1
+Faster R-CNN R50-FPN v2,squid,51.2,0.8
+Faster R-CNN R50-FPN v2,starfish,45.5,0.4
+Faster R-CNN R50-FPN v2,tunicate,21.6,4.4
+Faster R-CNN R50-FPN v2,urchin,55.3,1.5
+RF-DETR-M,comb-jelly,70.0,1.9
+RF-DETR-M,coral/sea-anemone,59.6,0.8
+RF-DETR-M,crab,68.0,0.7
+RF-DETR-M,crinoid,44.4,2.5
+RF-DETR-M,fish,70.8,0.4
+RF-DETR-M,jellyfish,74.5,2.0
+RF-DETR-M,machine,66.1,0.4
+RF-DETR-M,octopus,45.9,3.6
+RF-DETR-M,ragworm,18.0,6.3
+RF-DETR-M,ray,54.4,8.8
+RF-DETR-M,sea-cucumber,66.5,1.7
+RF-DETR-M,sea-spider,51.5,1.2
+RF-DETR-M,shark,29.2,3.1
+RF-DETR-M,shrimp,43.2,0.6
+RF-DETR-M,sponge,72.2,0.3
+RF-DETR-M,squat-lobster,35.9,3.9
+RF-DETR-M,squid,53.4,1.8
+RF-DETR-M,starfish,49.9,0.2
+RF-DETR-M,tunicate,53.9,8.9
+RF-DETR-M,urchin,52.8,1.5
+RT-DETR-L,comb-jelly,67.8,1.2
+RT-DETR-L,coral/sea-anemone,53.8,0.9
+RT-DETR-L,crab,62.9,0.7
+RT-DETR-L,crinoid,35.3,2.0
+RT-DETR-L,fish,67.5,0.2
+RT-DETR-L,jellyfish,69.4,0.8
+RT-DETR-L,machine,48.9,1.9
+RT-DETR-L,octopus,38.8,1.8
+RT-DETR-L,ragworm,20.9,1.2
+RT-DETR-L,ray,58.6,0.6
+RT-DETR-L,sea-cucumber,63.8,1.0
+RT-DETR-L,sea-spider,49.1,4.7
+RT-DETR-L,shark,26.3,1.8
+RT-DETR-L,shrimp,39.5,0.5
+RT-DETR-L,sponge,66.5,1.6
+RT-DETR-L,squat-lobster,30.9,3.8
+RT-DETR-L,squid,55.1,5.0
+RT-DETR-L,starfish,49.9,1.0
+RT-DETR-L,tunicate,45.4,6.5
+RT-DETR-L,urchin,57.0,2.6
+RetinaNet R50-FPN v2,comb-jelly,62.8,0.9
+RetinaNet R50-FPN v2,coral/sea-anemone,45.5,0.4
+RetinaNet R50-FPN v2,crab,57.5,0.4
+RetinaNet R50-FPN v2,crinoid,23.0,2.0
+RetinaNet R50-FPN v2,fish,63.8,0.6
+RetinaNet R50-FPN v2,jellyfish,67.6,0.5
+RetinaNet R50-FPN v2,machine,43.3,0.5
+RetinaNet R50-FPN v2,octopus,31.3,2.2
+RetinaNet R50-FPN v2,ragworm,17.7,7.2
+RetinaNet R50-FPN v2,ray,51.7,8.1
+RetinaNet R50-FPN v2,sea-cucumber,61.3,1.5
+RetinaNet R50-FPN v2,sea-spider,45.5,5.1
+RetinaNet R50-FPN v2,shark,19.8,2.3
+RetinaNet R50-FPN v2,shrimp,35.2,1.0
+RetinaNet R50-FPN v2,sponge,60.3,1.3
+RetinaNet R50-FPN v2,squat-lobster,22.4,1.0
+RetinaNet R50-FPN v2,squid,43.1,2.3
+RetinaNet R50-FPN v2,starfish,39.6,0.7
+RetinaNet R50-FPN v2,tunicate,7.0,2.5
+RetinaNet R50-FPN v2,urchin,45.7,4.3
+YOLO11m,comb-jelly,61.4,1.9
+YOLO11m,coral/sea-anemone,49.7,0.4
+YOLO11m,crab,61.6,0.6
+YOLO11m,crinoid,29.5,1.7
+YOLO11m,fish,64.7,0.6
+YOLO11m,jellyfish,70.2,0.8
+YOLO11m,machine,52.9,0.6
+YOLO11m,octopus,26.0,4.8
+YOLO11m,ragworm,20.9,9.8
+YOLO11m,ray,39.0,5.3
+YOLO11m,sea-cucumber,60.1,2.6
+YOLO11m,sea-spider,51.4,2.6
+YOLO11m,shark,22.2,4.2
+YOLO11m,shrimp,34.7,0.9
+YOLO11m,sponge,64.8,0.3
+YOLO11m,squat-lobster,32.5,0.9
+YOLO11m,squid,42.8,3.3
+YOLO11m,starfish,47.2,1.0
+YOLO11m,tunicate,8.3,6.9
+YOLO11m,urchin,53.7,1.6
+YOLO26m,comb-jelly,65.1,2.1
+YOLO26m,coral/sea-anemone,50.7,0.9
+YOLO26m,crab,63.4,1.2
+YOLO26m,crinoid,34.9,3.0
+YOLO26m,fish,67.2,0.6
+YOLO26m,jellyfish,72.5,0.4
+YOLO26m,machine,56.2,0.3
+YOLO26m,octopus,36.2,1.6
+YOLO26m,ragworm,19.8,0.8
+YOLO26m,ray,42.6,8.4
+YOLO26m,sea-cucumber,61.6,1.7
+YOLO26m,sea-spider,48.3,4.4
+YOLO26m,shark,23.2,2.8
+YOLO26m,shrimp,37.8,1.6
+YOLO26m,sponge,65.1,1.9
+YOLO26m,squat-lobster,33.6,2.4
+YOLO26m,squid,44.6,0.3
+YOLO26m,starfish,48.2,1.0
+YOLO26m,tunicate,42.4,13.1
+YOLO26m,urchin,53.7,3.6
+YOLOv10m,comb-jelly,58.6,2.0
+YOLOv10m,coral/sea-anemone,49.7,0.5
+YOLOv10m,crab,62.6,0.6
+YOLOv10m,crinoid,30.1,1.7
+YOLOv10m,fish,64.4,0.9
+YOLOv10m,jellyfish,67.7,1.1
+YOLOv10m,machine,53.9,1.1
+YOLOv10m,octopus,29.4,2.1
+YOLOv10m,ragworm,16.3,8.1
+YOLOv10m,ray,37.0,7.8
+YOLOv10m,sea-cucumber,59.4,0.9
+YOLOv10m,sea-spider,51.4,0.9
+YOLOv10m,shark,22.4,1.3
+YOLOv10m,shrimp,38.8,2.0
+YOLOv10m,sponge,62.1,0.9
+YOLOv10m,squat-lobster,31.5,2.4
+YOLOv10m,squid,42.7,5.4
+YOLOv10m,starfish,48.2,0.5
+YOLOv10m,tunicate,21.8,13.1
+YOLOv10m,urchin,53.6,3.1
+YOLOv12m,comb-jelly,59.6,2.6
+YOLOv12m,coral/sea-anemone,50.7,1.3
+YOLOv12m,crab,62.4,1.5
+YOLOv12m,crinoid,30.7,2.9
+YOLOv12m,fish,65.6,0.3
+YOLOv12m,jellyfish,69.6,1.3
+YOLOv12m,machine,53.8,1.1
+YOLOv12m,octopus,28.7,0.8
+YOLOv12m,ragworm,15.0,6.0
+YOLOv12m,ray,33.5,6.3
+YOLOv12m,sea-cucumber,58.3,0.8
+YOLOv12m,sea-spider,51.4,0.9
+YOLOv12m,shark,24.7,1.9
+YOLOv12m,shrimp,36.6,1.2
+YOLOv12m,sponge,64.1,0.5
+YOLOv12m,squat-lobster,31.7,0.8
+YOLOv12m,squid,45.3,4.1
+YOLOv12m,starfish,48.6,0.6
+YOLOv12m,tunicate,33.5,3.2
+YOLOv12m,urchin,54.1,4.6
+YOLOv8m,comb-jelly,63.3,1.0
+YOLOv8m,coral/sea-anemone,49.6,0.5
+YOLOv8m,crab,62.0,0.1
+YOLOv8m,crinoid,29.1,0.6
+YOLOv8m,fish,64.1,0.5
+YOLOv8m,jellyfish,69.5,0.7
+YOLOv8m,machine,53.0,0.8
+YOLOv8m,octopus,28.2,4.2
+YOLOv8m,ragworm,23.0,1.8
+YOLOv8m,ray,37.0,6.1
+YOLOv8m,sea-cucumber,60.2,0.8
+YOLOv8m,sea-spider,46.0,7.9
+YOLOv8m,shark,24.3,2.5
+YOLOv8m,shrimp,36.0,1.0
+YOLOv8m,sponge,62.4,1.1
+YOLOv8m,squat-lobster,32.3,1.5
+YOLOv8m,squid,42.0,2.4
+YOLOv8m,starfish,46.6,0.3
+YOLOv8m,tunicate,23.3,19.5
+YOLOv8m,urchin,55.6,2.6
+YOLOv9m,comb-jelly,56.8,3.7
+YOLOv9m,coral/sea-anemone,49.9,2.4
+YOLOv9m,crab,62.7,2.3
+YOLOv9m,crinoid,29.8,1.3
+YOLOv9m,fish,66.5,0.3
+YOLOv9m,jellyfish,70.5,2.5
+YOLOv9m,machine,54.1,1.3
+YOLOv9m,octopus,27.4,4.4
+YOLOv9m,ragworm,16.0,9.3
+YOLOv9m,ray,35.9,9.8
+YOLOv9m,sea-cucumber,61.3,0.5
+YOLOv9m,sea-spider,45.7,2.7
+YOLOv9m,shark,26.6,5.1
+YOLOv9m,shrimp,35.7,1.6
+YOLOv9m,sponge,62.0,0.3
+YOLOv9m,squat-lobster,31.1,5.8
+YOLOv9m,squid,46.0,4.5
+YOLOv9m,starfish,48.2,0.4
+YOLOv9m,tunicate,29.8,9.8
+YOLOv9m,urchin,51.0,1.5

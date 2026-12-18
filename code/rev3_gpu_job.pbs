@@ -1,0 +1,28 @@
+#!/bin/bash
+# Review-3 inference experiments: qsub -v TASKS="masked norcal probe" rev3_gpu_job.pbs
+#PBS -N rev3_gpu
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=48gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+PYV=$(python -c 'import sys; print(f"python{sys.version_info[0]}.{sys.version_info[1]}")')
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/nvidia/*/lib $CONDA_PREFIX/lib/$PYV/site-packages/tensorrt_libs; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset JEDI_WORK=$HOME/Jedi/work JEDI_GPU_MEM_GB=40 JEDI_LAT_GAP_S=10
+export HF_HOME=$HOME/Jedi/hf_cache YOLO_OFFLINE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+if [ -n "$QUIET" ]; then   # TensorRT timing: wait (up to 3 h) for an idle GPU
+  gpus() { nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | tr -d ' '; }
+  for ((t = 0; t <= 180; t += 2)); do
+    GPU=$(gpus | awk -F, '$2<=5 && $3<=2000' | sort -t, -k2,2n -k3,3n | head -1 | cut -d, -f1); [ -n "$GPU" ] && break; sleep 120
+  done
+else
+  GPU=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d ' ')
+fi
+export CUDA_VISIBLE_DEVICES=$GPU
+echo "job $PBS_JOBID on $(hostname) | GPU $GPU | $(date)"
+python -u jedi_rev3_gpu.py $TASKS
+echo "finished: $(date)"

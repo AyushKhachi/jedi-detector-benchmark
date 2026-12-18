@@ -1,0 +1,166 @@
+{
+ "model": "DEIMv2-M",
+ "family": "transformers",
+ "test": {
+  "model": "DEIMv2-M",
+  "split": "test",
+  "AP": 0.5746761872848614,
+  "AP50": 0.7332843269463131,
+  "AP75": 0.6189217284577466,
+  "APs": 0.3304963386578371,
+  "APm": 0.55731515836325,
+  "APl": 0.6489469343256894,
+  "AR1": 0.6233642465900006,
+  "AR10": 0.7927885577049384,
+  "AR100": 0.8136421583089559,
+  "ARs": 0.609581658208985,
+  "ARm": 0.8044079298861859,
+  "ARl": 0.8915408467644482,
+  "AP_rare": 0.48688609195024324,
+  "AP_common": 0.6079572468785739,
+  "AP_frequent": 0.6443326254033865,
+  "AP50_rare": 0.6020266344621581,
+  "AP50_common": 0.7759867058328408,
+  "AP50_frequent": 0.8487212902056861,
+  "AP_organisms_only": 0.5698408567094732,
+  "AP50_organisms_only": 0.7276143939627359,
+  "P@bestF1_macro": 0.7677637922039547,
+  "R@bestF1_macro": 0.6682659946029421,
+  "F1_macro": 0.7145679547509427,
+  "P@bestF1_micro": 0.797381269418553,
+  "R@bestF1_micro": 0.7908870790226722,
+  "F1_micro": 0.7941208968367306,
+  "best_conf_threshold": 0.48,
+  "num_detections": 244000,
+  "tide": {
+   "main": {
+    "Cls": 10.449985782568007,
+    "Loc": 1.3639518362617054,
+    "Both": 0.40301160930570745,
+    "Dupe": 0.1806563226004272,
+    "Bkg": 2.253483463847374,
+    "Miss": 0.6687191669708454
+   },
+   "special": {
+    "FalsePos": 24.39426426237297,
+    "FalseNeg": 1.5872109176075355
+   }
+  }
+ },
+ "valid": {
+  "model": "DEIMv2-M",
+  "split": "valid",
+  "AP": 0.5569830360851039,
+  "AP50": 0.7086132435370405,
+  "AP75": 0.6069327639933458,
+  "APs": 0.37953958858244724,
+  "APm": 0.5056231961480103,
+  "APl": 0.7495277400017721,
+  "AR1": 0.5899963704263944,
+  "AR10": 0.7670953915017074,
+  "AR100": 0.7967494596988893,
+  "ARs": 0.6859133041485984,
+  "ARm": 0.7629146267514549,
+  "ARl": 0.888969062466493,
+  "AP_rare": 0.4508894246202465,
+  "AP_common": 0.6075663932790802,
+  "AP_frequent": 0.6245807206255419,
+  "AP50_rare": 0.5583044261780099,
+  "AP50_common": 0.7665737540820474,
+  "AP50_frequent": 0.826308770967672,
+  "AP_organisms_only": 0.5517428189128992,
+  "AP50_organisms_only": 0.7022405773677268,
+  "P@bestF1_macro": 0.8928028333251848,
+  "R@bestF1_macro": 0.5629202120804434,
+  "F1_macro": 0.6904840333775878,
+  "P@bestF1_micro": 0.8819133034379671,
+  "R@bestF1_micro": 0.6659142212189616,
+  "F1_micro": 0.7588424432396405,
+  "best_conf_threshold": 0.63,
+  "num_detections": 84700,
+  "tide": {
+   "main": {
+    "Cls": 10.447797121454073,
+    "Loc": 2.1045916822194215,
+    "Both": 0.303113307546937,
+    "Dupe": 0.4086750898839142,
+    "Bkg": 2.430387329845459,
+    "Miss": 0.5746760757803315
+   },
+   "special": {
+    "FalsePos": 25.760888848645294,
+    "FalseNeg": 2.1214949823420284
+   }
+  }
+ },
+ "efficiency": {
+  "params_M": 18.060155,
+  "flops_input": [
+   1,
+   3,
+   640,
+   640
+  ],
+  "gflops": 83.828915456
+ },
+ "training": {
+  "model": "deimv2_dinov3_m",
+  "framework": "DEIMv2 (official repo)",
+  "config": "configs/deimv2/jedi_m.yml",
+  "init": "Intellindust/DEIMv2_DINOv3_M_COCO (COCO), class heads re-initialised",
+  "recipe": {
+   "epochs": 80,
+   "batch": 16,
+   "opt": "adamw",
+   "lr": 0.00025,
+   "backbone_lr": 1.25e-05,
+   "wd": 0.0001,
+   "flat_epoch": 44,
+   "no_aug_epoch": 8,
+   "warmup_iter": 500,
+   "aug_policy_epochs": [
+    4,
+    44,
+    72
+   ],
+   "mixup_epochs": [
+    4,
+    44
+   ],
+   "copyblend_epochs": [
+    4,
+    72
+   ],
+   "matcher_change_epoch": 64,
+   "ema": 0.9999,
+   "amp": true
+  },
+  "seed": 44,
+  "epochs_run": 80,
+  "checkpoint": "best_stg1.pth",
+  "valid_AP_candidates": {
+   "best_stg1.pth": 0.5569830360851039
+  },
+  "best_epoch": 66,
+  "best_val_AP_deimv2_eval": 0.5570827923284398,
+  "train_hours": 7.952777777777778,
+  "train_segments": 1,
+  "gpus": 1,
+  "hardware": "1 x NVIDIA A100-SXM4-80GB (shared node, RU cluster)"
+ },
+ "system": {
+  "python": "3.11.17",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpus": [
+   "NVIDIA A100-SXM4-80GB"
+  ],
+  "torchvision": "0.21.0+cu124",
+  "ultralytics": "8.4.183",
+  "transformers": "5.20.2",
+  "pycocotools": "1.8.0",
+  "numpy": "2.4.6"
+ },
+ "smoke_test": false
+}

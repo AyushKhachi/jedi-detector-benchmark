@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N jedi_sahi_eval
+#PBS -q workq
+#PBS -l select=1:ncpus=32:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg CUDA_VISIBLE_DEVICES=
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset JEDI_WORK=$HOME/Jedi/work
+python -u jedi_sahi.py --evaluate --workers 28

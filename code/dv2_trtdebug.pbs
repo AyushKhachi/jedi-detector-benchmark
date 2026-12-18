@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N dv2_trtdbg
+#PBS -q gpu
+#PBS -l select=1:ncpus=3:ngpus=1:mem=32gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export PYTHONPATH=$HOME/Jedi/tools/ort PYTHONUNBUFFERED=1
+M=$HOME/Jedi/work_trt/23_DEIMv2-M/model.onnx
+echo "=== TRT fp32, TF32 off (polygraphy default) vs ORT"
+polygraphy run $M --trt --onnxrt --atol 1e-3 --rtol 1e-3 --val-range images:[-2,2] 2>&1 | grep -E "PASSED|FAILED|Error Metrics|max=|mismatch" | head -20
+echo "=== TRT fp32, TF32 on vs ORT"
+polygraphy run $M --trt --tf32 --onnxrt --atol 1e-3 --rtol 1e-3 --val-range images:[-2,2] 2>&1 | grep -E "PASSED|FAILED|Error Metrics|max=|mismatch" | head -20
+echo "=== layerwise TF32 off"
+polygraphy run $M --trt --onnxrt --trt-outputs mark all --onnx-outputs mark all --atol 1e-2 --rtol 1e-2 --fail-fast --val-range images:[-2,2] > dv2_layerwise.log 2>&1
+grep -E "FAILED|Comparing Output" dv2_layerwise.log | grep -B1 FAILED | head -6
+echo "finished: $(date)"

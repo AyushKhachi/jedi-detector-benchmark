@@ -1,0 +1,29 @@
+#!/bin/bash
+# TensorRT FP32/FP16 latency of the Pareto-front detectors on a QUIET A100 (waits up to 3 h for one).
+#PBS -N dv2_trtfix
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+PYV=$(python -c 'import sys; print(f"python{sys.version_info[0]}.{sys.version_info[1]}")')
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/nvidia/*/lib; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/tensorrt_libs; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset JEDI_WORK=$HOME/Jedi/work JEDI_LAT_GAP_S=10
+export HF_HOME=$HOME/Jedi/hf_cache YOLO_OFFLINE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+QUIET_UTIL=${JEDI_QUIET_UTIL:-5}; QUIET_MEM=${JEDI_QUIET_MEM_MB:-2000}
+gpus() { nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | tr -d ' '; }
+GPU=""
+for ((t = 0; t <= 60; t += 2)); do
+    GPU=$(gpus | awk -F, -v u=$QUIET_UTIL -v m=$QUIET_MEM '$2<=u && $3<=m' | sort -t, -k2,2n -k3,3n | head -1 | cut -d, -f1)
+    [ -n "$GPU" ] && break; sleep 120
+done
+[ -z "$GPU" ] && GPU=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d " ")
+export CUDA_VISIBLE_DEVICES=$GPU
+echo "job $PBS_JOBID on $(hostname) | quiet GPU $GPU | $(date)"; gpus
+python -u jedi_trt_dv2fix.py
+echo "finished: $(date)"; gpus

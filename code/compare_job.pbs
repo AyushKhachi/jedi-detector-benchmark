@@ -1,0 +1,14 @@
+#!/bin/bash
+# Rebuild the cross-model comparison (tables + figures) from every finished model. CPU only.
+#   qsub compare_job.pbs
+#PBS -N jedi_compare
+#PBS -q workq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export MPLBACKEND=Agg
+python -u jedi_compare.py --results ${JEDI_EXTRA_RESULTS//:/ } ${JEDI_RESULTS:-$HOME/Jedi/Result/models} \
+       --out $HOME/Jedi/Result/comparison

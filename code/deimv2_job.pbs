@@ -1,0 +1,22 @@
+#!/bin/bash
+# DEIMv2-M fine-tuning on J-EDI: qsub -v SEED=42 deimv2_job.pbs
+#PBS -N deimv2_m
+#PBS -q gpu
+#PBS -l select=1:ncpus=3:ngpus=1:mem=48gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+module load anaconda3/anaconda
+source activate jedi
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=3 MKL_NUM_THREADS=3
+GPU=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d ' ')
+export CUDA_VISIBLE_DEVICES=$GPU
+OUTD=$HOME/Jedi/work_deimv2/runs/seed$SEED; mkdir -p $OUTD
+echo "job $PBS_JOBID on $(hostname) | GPU $GPU | seed $SEED | $(date)"
+cd $HOME/Jedi/ext/DEIMv2
+if [ -f $OUTD/last.pth ]; then
+  python -u train.py -c configs/deimv2/jedi_m.yml --use-amp --seed $SEED --output-dir $OUTD -r $OUTD/last.pth
+else
+  python -u train.py -c configs/deimv2/jedi_m.yml --use-amp --seed $SEED --output-dir $OUTD \
+    -t $HOME/Jedi/work_deimv2/ckpt/deimv2_dinov3_m_coco_hf.pth
+fi
+echo "finished: $(date)"

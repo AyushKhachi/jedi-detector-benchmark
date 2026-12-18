@@ -1,0 +1,29 @@
+#!/bin/bash
+# DEIMv2-M prediction export + unified evaluation after training:
+#   qsub -v SEED=42,LAT=1 deimv2_export.pbs      (LAT=1: wait for an idle GPU and time latency; reference seed only)
+#   qsub -v SEED=43 deimv2_export.pbs
+#PBS -N deimv2_export
+#PBS -q gpu
+#PBS -l select=1:ncpus=3:ngpus=1:mem=32gb
+#PBS -l walltime=6:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset JEDI_WORK=$HOME/Jedi/work_deimv2
+export JEDI_GPU_MEM_GB=40 JEDI_LAT_GAP_S=15 JEDI_LAT_ROUNDS=10 HF_HUB_OFFLINE=1
+if [ -n "$LAT" ]; then   # latency: wait (up to 3 h) for an idle GPU, as for the other latency measurements
+  gpus() { nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | tr -d ' '; }
+  for ((t = 0; t <= 180; t += 2)); do
+    GPU=$(gpus | awk -F, '$2<=5 && $3<=2000' | sort -t, -k2,2n -k3,3n | head -1 | cut -d, -f1); [ -n "$GPU" ] && break; sleep 120
+  done
+  FLAG=--latency
+else
+  GPU=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d ' ')
+fi
+export CUDA_VISIBLE_DEVICES=$GPU
+echo "job $PBS_JOBID on $(hostname) | GPU $GPU | seed $SEED | $(date)"
+python -u jedi_deimv2_export.py --seed $SEED $FLAG
+echo "finished: $(date)"

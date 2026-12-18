@@ -1,0 +1,8 @@
+The files in results/ and the predictions archive attached to the GitHub release are derived from the
+J-EDI Organism Detection Dataset (JAMSTEC, DOI 10.17596/0004035), which is licensed under CC BY-NC-SA 4.0.
+They are released under the same licence:
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Attribution: Khachi, A. and Sharma, S., J-EDI detector benchmark; J-EDI Organism Detection Dataset, JAMSTEC.

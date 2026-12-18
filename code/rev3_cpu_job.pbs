@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N rev3_cpu
+#PBS -q workq
+#PBS -l select=1:ncpus=16:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset
+python -u jedi_rev3_cpu.py ${TASKS:-threeruns survey coarse sahiborder} --workers 16
+echo "finished: $(date)"

@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Efficiency: parameters, GFLOPs (480$\times$640 input), end-to-end latency (pre-processing, forward pass, post-processing) at batch 1 on an idle A100 (best of 10 rounds of 200 test images) and training time. FP32 latency is the main speed metric: every model runs eager PyTorch at FP32. FP16 latency is secondary and not directly comparable across frameworks: torchvision / transformers use autocast, Ultralytics casts the weights to FP16, and RF-DETR casts the weights and compiles the model with a TorchScript trace (its built-in inference() path). At batch 1 the GPU is mostly waiting on kernel launches, so autocast can be slower than FP32.}
+\label{tab:efficiency}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Family & AP & Params\_M & GFLOPs & Latency\_fp32\_ms & FPS\_fp32 & Latency\_fp16\_ms & Train\_h \\
+\midrule
+YOLOv8m & YOLO & 44.7 & 25.9 & 59.1 & 6.1 & 163.7 & 5.2 & 1.4 \\
+YOLOv9m & YOLO & 46.4 & 20.2 & 57.8 & 8.7 & 115.4 & 8.4 & 1.8 \\
+YOLOv10m & YOLO & 46.0 & \textbf{16.5} & \textbf{47.7} & \textbf{5.8} & \textbf{171.5} & 6.2 & 1.5 \\
+YOLO11m & YOLO & 45.0 & 20.1 & 50.9 & 6.5 & 154.1 & 6.6 & \textbf{1.3} \\
+YOLOv12m & YOLO & 45.8 & 20.2 & 52.2 & 8.1 & 123.0 & 8.5 & 1.8 \\
+YOLO26m & YOLO & 47.1 & 21.8 & 55.8 & 6.4 & 156.2 & 6.4 & 2.4 \\
+RT-DETR-L & DETR & 51.3 & 32.8 & 83.2 & 20.7 & 48.3 & 20.4 & 4.4 \\
+RF-DETR-M & DETR & \textbf{54.5} & 33.4 & 64.5 & 10.4 & 95.9 & 6.1 & 4.6 \\
+Deformable DETR R50 (tuned) & DETR & 33.6 & 40.1 & 120.2 & 30.1 & 33.2 & 27.6 & 12.1 \\
+D-FINE-M (tuned) & DETR & 49.6 & 19.5 & 60.2 & 20.7 & 48.2 & 23.8 & 11.8 \\
+Faster R-CNN R50-FPN v2 (tuned) & CNN & 45.1 & 43.4 & 402.5 & 16.1 & 62.0 & 14.2 & 3.1 \\
+RetinaNet R50-FPN v2 (tuned) & CNN & 41.3 & 36.7 & 127.2 & 11.1 & 90.5 & 12.2 & 2.9 \\
+FCOS R50-FPN (tuned) & CNN & 43.8 & 32.1 & 120.9 & 12.7 & 78.7 & 14.4 & 1.8 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

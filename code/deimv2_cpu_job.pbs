@@ -1,0 +1,19 @@
+#!/bin/bash
+# Re-run every CPU analysis with DEIMv2-M as 14th model (Option B).
+#PBS -N dv2_cpu
+#PBS -q workq
+#PBS -l select=1:ncpus=32:mem=96gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda; source activate jedi
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset JEDI_WORK=$HOME/Jedi/work
+set -x
+python jedi_bootstrap.py --B 2000 --workers 32 && python jedi_bootstrap_report.py
+python jedi_bootstrap.py --B 2000 --workers 32 --unit dive --out $HOME/Jedi/Result/bootstrap_dive && python jedi_bootstrap_report.py --dir $HOME/Jedi/Result/bootstrap_dive
+python jedi_review2_analysis.py --workers 16
+python jedi_rev3_cpu.py rare threeruns survey coarse curves --workers 16
+python jedi_seed_figs.py --extra-dir $HOME/Jedi/Result/review2 --extra 19_YOLO26l 20_YOLO26x
+python jedi_compare.py --results $HOME/Jedi/Result/models --out $HOME/Jedi/Result/comparison_deimv2
+echo "finished: $(date)"

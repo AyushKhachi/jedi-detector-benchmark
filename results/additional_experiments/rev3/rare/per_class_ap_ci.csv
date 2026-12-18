@@ -1,0 +1,281 @@
+category,train,test,model,AP_mean,AP_sd,lo,hi
+machine,2492,1144,YOLOv8m,53.0,0.8,50.1,55.9
+machine,2492,1144,YOLOv9m,54.1,1.3,51.0,57.2
+machine,2492,1144,YOLOv10m,53.9,1.1,50.9,57.0
+machine,2492,1144,YOLO11m,52.9,0.6,50.0,55.9
+machine,2492,1144,YOLOv12m,53.8,1.1,50.8,56.7
+machine,2492,1144,YOLO26m,56.2,0.3,53.5,59.0
+machine,2492,1144,RT-DETR-L,48.9,1.9,45.6,52.4
+machine,2492,1144,RF-DETR-M,66.1,0.4,63.4,68.7
+machine,2492,1144,Deformable DETR R50,37.2,1.6,34.2,40.1
+machine,2492,1144,D-FINE-M,59.5,0.7,56.6,62.5
+machine,2492,1144,Faster R-CNN R50-FPN v2,49.5,0.7,46.8,52.2
+machine,2492,1144,RetinaNet R50-FPN v2,43.3,0.5,40.8,46.1
+machine,2492,1144,FCOS R50-FPN,47.9,0.2,45.2,50.7
+machine,2492,1144,DEIMv2-M,66.9,0.5,64.1,69.6
+shrimp,358,236,YOLOv8m,36.0,1.0,28.9,43.3
+shrimp,358,236,YOLOv9m,35.7,1.6,28.6,42.5
+shrimp,358,236,YOLOv10m,38.8,2.0,31.1,46.2
+shrimp,358,236,YOLO11m,34.7,0.9,27.7,41.4
+shrimp,358,236,YOLOv12m,36.6,1.2,29.3,43.6
+shrimp,358,236,YOLO26m,37.8,1.6,30.2,44.9
+shrimp,358,236,RT-DETR-L,39.5,0.5,31.8,46.8
+shrimp,358,236,RF-DETR-M,43.2,0.6,35.0,50.5
+shrimp,358,236,Deformable DETR R50,28.9,2.1,22.7,35.2
+shrimp,358,236,D-FINE-M,41.9,1.4,33.8,49.4
+shrimp,358,236,Faster R-CNN R50-FPN v2,38.8,0.6,31.8,45.8
+shrimp,358,236,RetinaNet R50-FPN v2,35.2,1.0,28.0,42.4
+shrimp,358,236,FCOS R50-FPN,37.1,0.8,29.6,44.1
+shrimp,358,236,DEIMv2-M,46.7,0.7,37.9,54.2
+crab,592,290,YOLOv8m,62.0,0.1,57.3,67.1
+crab,592,290,YOLOv9m,62.7,2.3,57.3,68.1
+crab,592,290,YOLOv10m,62.6,0.6,57.9,67.7
+crab,592,290,YOLO11m,61.6,0.6,56.4,66.6
+crab,592,290,YOLOv12m,62.4,1.5,57.5,67.4
+crab,592,290,YOLO26m,63.4,1.2,58.5,68.4
+crab,592,290,RT-DETR-L,62.9,0.7,57.7,67.9
+crab,592,290,RF-DETR-M,68.0,0.7,63.2,73.0
+crab,592,290,Deformable DETR R50,51.3,1.6,45.6,57.1
+crab,592,290,D-FINE-M,64.9,0.2,59.7,69.9
+crab,592,290,Faster R-CNN R50-FPN v2,60.9,1.0,56.4,65.5
+crab,592,290,RetinaNet R50-FPN v2,57.5,0.4,52.4,62.7
+crab,592,290,FCOS R50-FPN,60.3,0.5,55.6,65.1
+crab,592,290,DEIMv2-M,67.9,0.5,62.9,72.7
+squat-lobster,175,115,YOLOv8m,32.3,1.5,25.1,40.0
+squat-lobster,175,115,YOLOv9m,31.1,5.8,22.3,41.5
+squat-lobster,175,115,YOLOv10m,31.5,2.4,24.2,39.5
+squat-lobster,175,115,YOLO11m,32.5,0.9,25.5,40.6
+squat-lobster,175,115,YOLOv12m,31.7,0.8,24.3,39.5
+squat-lobster,175,115,YOLO26m,33.6,2.4,26.1,41.2
+squat-lobster,175,115,RT-DETR-L,30.9,3.8,22.6,38.9
+squat-lobster,175,115,RF-DETR-M,35.9,3.9,26.4,45.7
+squat-lobster,175,115,Deformable DETR R50,19.3,1.7,13.7,25.8
+squat-lobster,175,115,D-FINE-M,33.4,1.6,25.1,41.9
+squat-lobster,175,115,Faster R-CNN R50-FPN v2,27.6,2.1,20.6,35.5
+squat-lobster,175,115,RetinaNet R50-FPN v2,22.4,1.0,14.8,31.4
+squat-lobster,175,115,FCOS R50-FPN,27.9,2.1,20.3,35.6
+squat-lobster,175,115,DEIMv2-M,38.9,2.0,29.8,47.5
+sea-spider,37,19,YOLOv8m,46.0,7.9,27.6,63.2
+sea-spider,37,19,YOLOv9m,45.7,2.7,28.5,61.7
+sea-spider,37,19,YOLOv10m,51.4,0.9,36.1,65.0
+sea-spider,37,19,YOLO11m,51.4,2.6,35.2,65.5
+sea-spider,37,19,YOLOv12m,51.4,0.9,34.7,66.5
+sea-spider,37,19,YOLO26m,48.3,4.4,30.9,64.4
+sea-spider,37,19,RT-DETR-L,49.1,4.7,31.5,65.4
+sea-spider,37,19,RF-DETR-M,51.5,1.2,33.2,67.3
+sea-spider,37,19,Deformable DETR R50,40.2,5.6,26.2,53.9
+sea-spider,37,19,D-FINE-M,42.9,3.6,24.4,59.9
+sea-spider,37,19,Faster R-CNN R50-FPN v2,53.1,3.5,38.2,65.8
+sea-spider,37,19,RetinaNet R50-FPN v2,45.5,5.1,28.2,61.2
+sea-spider,37,19,FCOS R50-FPN,51.1,1.5,36.0,64.6
+sea-spider,37,19,DEIMv2-M,54.8,2.5,36.3,70.6
+fish,1734,806,YOLOv8m,64.1,0.5,61.5,66.6
+fish,1734,806,YOLOv9m,66.5,0.3,64.2,68.9
+fish,1734,806,YOLOv10m,64.4,0.9,61.9,67.0
+fish,1734,806,YOLO11m,64.7,0.6,62.0,67.2
+fish,1734,806,YOLOv12m,65.6,0.3,63.1,68.1
+fish,1734,806,YOLO26m,67.2,0.6,64.9,69.5
+fish,1734,806,RT-DETR-L,67.5,0.2,64.9,70.1
+fish,1734,806,RF-DETR-M,70.8,0.4,68.4,73.2
+fish,1734,806,Deformable DETR R50,50.4,1.7,47.3,53.3
+fish,1734,806,D-FINE-M,68.5,0.3,66.1,70.8
+fish,1734,806,Faster R-CNN R50-FPN v2,65.2,0.7,63.1,67.3
+fish,1734,806,RetinaNet R50-FPN v2,63.8,0.6,61.4,66.2
+fish,1734,806,FCOS R50-FPN,63.3,0.5,61.0,65.7
+fish,1734,806,DEIMv2-M,72.4,0.6,70.1,74.6
+shark,37,31,YOLOv8m,24.3,2.5,12.1,37.6
+shark,37,31,YOLOv9m,26.6,5.1,13.9,40.3
+shark,37,31,YOLOv10m,22.4,1.3,11.5,34.3
+shark,37,31,YOLO11m,22.2,4.2,10.8,34.5
+shark,37,31,YOLOv12m,24.7,1.9,12.8,37.8
+shark,37,31,YOLO26m,23.2,2.8,10.3,36.7
+shark,37,31,RT-DETR-L,26.3,1.8,13.6,39.8
+shark,37,31,RF-DETR-M,29.2,3.1,16.1,43.0
+shark,37,31,Deformable DETR R50,15.0,2.5,5.8,25.7
+shark,37,31,D-FINE-M,24.0,1.2,11.8,36.5
+shark,37,31,Faster R-CNN R50-FPN v2,20.4,2.0,9.3,33.2
+shark,37,31,RetinaNet R50-FPN v2,19.8,2.3,10.0,31.2
+shark,37,31,FCOS R50-FPN,22.3,2.6,11.2,34.2
+shark,37,31,DEIMv2-M,30.8,3.3,17.3,44.1
+ray,29,18,YOLOv8m,37.0,6.1,16.5,55.2
+ray,29,18,YOLOv9m,35.9,9.8,16.2,56.3
+ray,29,18,YOLOv10m,37.0,7.8,17.2,56.9
+ray,29,18,YOLO11m,39.0,5.3,19.6,56.8
+ray,29,18,YOLOv12m,33.5,6.3,14.6,51.2
+ray,29,18,YOLO26m,42.6,8.4,21.0,62.9
+ray,29,18,RT-DETR-L,58.6,0.6,40.5,75.7
+ray,29,18,RF-DETR-M,54.4,8.8,32.4,74.2
+ray,29,18,Deformable DETR R50,25.8,7.7,9.9,44.5
+ray,29,18,D-FINE-M,48.8,3.2,27.4,69.4
+ray,29,18,Faster R-CNN R50-FPN v2,45.7,3.0,27.7,63.4
+ray,29,18,RetinaNet R50-FPN v2,51.7,8.1,32.1,71.4
+ray,29,18,FCOS R50-FPN,36.6,0.7,18.8,54.5
+ray,29,18,DEIMv2-M,54.0,3.0,32.8,73.0
+squid,115,52,YOLOv8m,42.0,2.4,30.4,52.9
+squid,115,52,YOLOv9m,46.0,4.5,34.4,57.3
+squid,115,52,YOLOv10m,42.7,5.4,30.9,54.5
+squid,115,52,YOLO11m,42.8,3.3,30.4,54.3
+squid,115,52,YOLOv12m,45.3,4.1,33.7,56.4
+squid,115,52,YOLO26m,44.6,0.3,32.6,55.8
+squid,115,52,RT-DETR-L,55.1,5.0,43.4,66.8
+squid,115,52,RF-DETR-M,53.4,1.8,42.0,65.1
+squid,115,52,Deformable DETR R50,36.9,2.0,25.9,47.2
+squid,115,52,D-FINE-M,50.8,5.2,37.8,63.3
+squid,115,52,Faster R-CNN R50-FPN v2,51.2,0.8,40.2,61.4
+squid,115,52,RetinaNet R50-FPN v2,43.1,2.3,31.7,54.6
+squid,115,52,FCOS R50-FPN,46.0,0.3,34.4,57.0
+squid,115,52,DEIMv2-M,54.7,3.9,42.0,66.4
+octopus,96,58,YOLOv8m,28.2,4.2,17.7,39.4
+octopus,96,58,YOLOv9m,27.4,4.4,16.8,39.0
+octopus,96,58,YOLOv10m,29.4,2.1,19.5,40.4
+octopus,96,58,YOLO11m,26.0,4.8,16.1,37.1
+octopus,96,58,YOLOv12m,28.7,0.8,19.0,38.3
+octopus,96,58,YOLO26m,36.2,1.6,26.1,46.6
+octopus,96,58,RT-DETR-L,38.8,1.8,27.8,49.9
+octopus,96,58,RF-DETR-M,45.9,3.6,34.5,57.2
+octopus,96,58,Deformable DETR R50,20.3,3.8,12.4,28.6
+octopus,96,58,D-FINE-M,38.6,5.0,26.4,50.4
+octopus,96,58,Faster R-CNN R50-FPN v2,37.7,0.5,27.5,47.3
+octopus,96,58,RetinaNet R50-FPN v2,31.3,2.2,21.8,40.9
+octopus,96,58,FCOS R50-FPN,33.7,2.0,24.1,43.4
+octopus,96,58,DEIMv2-M,48.9,2.4,37.9,59.5
+coral/sea-anemone,1039,407,YOLOv8m,49.6,0.5,44.8,54.1
+coral/sea-anemone,1039,407,YOLOv9m,49.9,2.4,44.7,55.4
+coral/sea-anemone,1039,407,YOLOv10m,49.7,0.5,45.0,54.4
+coral/sea-anemone,1039,407,YOLO11m,49.7,0.4,44.8,54.5
+coral/sea-anemone,1039,407,YOLOv12m,50.7,1.3,45.9,55.4
+coral/sea-anemone,1039,407,YOLO26m,50.7,0.9,46.1,55.3
+coral/sea-anemone,1039,407,RT-DETR-L,53.8,0.9,49.1,58.6
+coral/sea-anemone,1039,407,RF-DETR-M,59.6,0.8,54.9,64.2
+coral/sea-anemone,1039,407,Deformable DETR R50,42.9,1.1,38.6,47.3
+coral/sea-anemone,1039,407,D-FINE-M,54.4,0.2,49.4,59.2
+coral/sea-anemone,1039,407,Faster R-CNN R50-FPN v2,48.5,0.6,43.9,53.1
+coral/sea-anemone,1039,407,RetinaNet R50-FPN v2,45.5,0.4,40.5,50.3
+coral/sea-anemone,1039,407,FCOS R50-FPN,48.1,0.7,43.6,52.5
+coral/sea-anemone,1039,407,DEIMv2-M,61.1,0.3,56.7,65.5
+jellyfish,261,156,YOLOv8m,69.5,0.7,62.9,75.6
+jellyfish,261,156,YOLOv9m,70.5,2.5,64.2,77.1
+jellyfish,261,156,YOLOv10m,67.7,1.1,61.2,73.9
+jellyfish,261,156,YOLO11m,70.2,0.8,63.8,76.3
+jellyfish,261,156,YOLOv12m,69.6,1.3,63.3,75.6
+jellyfish,261,156,YOLO26m,72.5,0.4,66.4,78.7
+jellyfish,261,156,RT-DETR-L,69.4,0.8,62.8,75.3
+jellyfish,261,156,RF-DETR-M,74.5,2.0,68.6,79.9
+jellyfish,261,156,Deformable DETR R50,60.9,2.1,54.5,67.2
+jellyfish,261,156,D-FINE-M,72.5,1.5,66.4,78.1
+jellyfish,261,156,Faster R-CNN R50-FPN v2,66.5,1.3,60.4,72.0
+jellyfish,261,156,RetinaNet R50-FPN v2,67.6,0.5,61.8,73.5
+jellyfish,261,156,FCOS R50-FPN,69.6,0.7,63.5,75.2
+jellyfish,261,156,DEIMv2-M,78.4,0.6,73.5,83.2
+comb-jelly,101,56,YOLOv8m,63.3,1.0,51.5,73.7
+comb-jelly,101,56,YOLOv9m,56.8,3.7,44.0,68.7
+comb-jelly,101,56,YOLOv10m,58.6,2.0,46.3,70.1
+comb-jelly,101,56,YOLO11m,61.4,1.9,49.6,72.3
+comb-jelly,101,56,YOLOv12m,59.6,2.6,47.7,71.0
+comb-jelly,101,56,YOLO26m,65.1,2.1,53.7,75.4
+comb-jelly,101,56,RT-DETR-L,67.8,1.2,56.5,78.0
+comb-jelly,101,56,RF-DETR-M,70.0,1.9,59.2,80.0
+comb-jelly,101,56,Deformable DETR R50,55.0,2.0,44.6,64.8
+comb-jelly,101,56,D-FINE-M,70.6,2.0,59.8,80.8
+comb-jelly,101,56,Faster R-CNN R50-FPN v2,59.5,2.2,47.7,70.7
+comb-jelly,101,56,RetinaNet R50-FPN v2,62.8,0.9,51.6,73.5
+comb-jelly,101,56,FCOS R50-FPN,58.8,1.5,46.5,69.5
+comb-jelly,101,56,DEIMv2-M,75.6,1.4,65.5,85.1
+sea-cucumber,416,197,YOLOv8m,60.2,0.8,54.1,65.9
+sea-cucumber,416,197,YOLOv9m,61.3,0.5,55.5,66.6
+sea-cucumber,416,197,YOLOv10m,59.4,0.9,53.5,64.8
+sea-cucumber,416,197,YOLO11m,60.1,2.6,54.3,65.7
+sea-cucumber,416,197,YOLOv12m,58.3,0.8,52.3,64.0
+sea-cucumber,416,197,YOLO26m,61.6,1.7,55.7,67.0
+sea-cucumber,416,197,RT-DETR-L,63.8,1.0,58.3,69.0
+sea-cucumber,416,197,RF-DETR-M,66.5,1.7,61.1,71.5
+sea-cucumber,416,197,Deformable DETR R50,43.6,1.8,38.1,49.1
+sea-cucumber,416,197,D-FINE-M,64.4,0.8,59.0,69.4
+sea-cucumber,416,197,Faster R-CNN R50-FPN v2,60.6,1.6,55.1,65.8
+sea-cucumber,416,197,RetinaNet R50-FPN v2,61.3,1.5,55.9,66.5
+sea-cucumber,416,197,FCOS R50-FPN,61.8,0.3,56.5,66.8
+sea-cucumber,416,197,DEIMv2-M,68.2,0.9,62.8,73.1
+urchin,62,39,YOLOv8m,55.6,2.6,43.6,68.4
+urchin,62,39,YOLOv9m,51.0,1.5,38.7,63.6
+urchin,62,39,YOLOv10m,53.6,3.1,42.8,65.0
+urchin,62,39,YOLO11m,53.7,1.6,39.4,67.7
+urchin,62,39,YOLOv12m,54.1,4.6,39.7,68.1
+urchin,62,39,YOLO26m,53.7,3.6,39.7,67.7
+urchin,62,39,RT-DETR-L,57.0,2.6,46.7,68.1
+urchin,62,39,RF-DETR-M,52.8,1.5,35.6,68.7
+urchin,62,39,Deformable DETR R50,41.5,1.7,28.0,55.2
+urchin,62,39,D-FINE-M,53.6,5.7,36.9,69.8
+urchin,62,39,Faster R-CNN R50-FPN v2,55.3,1.5,42.7,67.7
+urchin,62,39,RetinaNet R50-FPN v2,45.7,4.3,29.1,61.3
+urchin,62,39,FCOS R50-FPN,51.5,1.2,35.0,66.4
+urchin,62,39,DEIMv2-M,60.3,4.3,45.2,73.6
+starfish,1025,545,YOLOv8m,46.6,0.3,41.4,52.1
+starfish,1025,545,YOLOv9m,48.2,0.4,43.1,53.3
+starfish,1025,545,YOLOv10m,48.2,0.5,43.1,53.5
+starfish,1025,545,YOLO11m,47.2,1.0,42.0,52.7
+starfish,1025,545,YOLOv12m,48.6,0.6,43.6,53.8
+starfish,1025,545,YOLO26m,48.2,1.0,43.2,53.5
+starfish,1025,545,RT-DETR-L,49.9,1.0,45.0,55.3
+starfish,1025,545,RF-DETR-M,49.9,0.2,44.6,55.4
+starfish,1025,545,Deformable DETR R50,30.6,1.0,25.4,36.0
+starfish,1025,545,D-FINE-M,49.4,0.5,44.3,55.0
+starfish,1025,545,Faster R-CNN R50-FPN v2,45.5,0.4,40.3,50.9
+starfish,1025,545,RetinaNet R50-FPN v2,39.6,0.7,33.2,45.8
+starfish,1025,545,FCOS R50-FPN,43.7,0.2,37.7,50.0
+starfish,1025,545,DEIMv2-M,53.9,0.2,49.2,58.9
+crinoid,240,189,YOLOv8m,29.1,0.6,23.6,34.9
+crinoid,240,189,YOLOv9m,29.8,1.3,24.4,35.4
+crinoid,240,189,YOLOv10m,30.1,1.7,24.4,35.8
+crinoid,240,189,YOLO11m,29.5,1.7,24.2,35.2
+crinoid,240,189,YOLOv12m,30.7,2.9,24.9,36.8
+crinoid,240,189,YOLO26m,34.9,3.0,28.5,41.6
+crinoid,240,189,RT-DETR-L,35.3,2.0,29.0,41.8
+crinoid,240,189,RF-DETR-M,44.4,2.5,37.7,50.5
+crinoid,240,189,Deformable DETR R50,22.0,0.2,17.0,26.8
+crinoid,240,189,D-FINE-M,37.3,2.1,30.8,44.0
+crinoid,240,189,Faster R-CNN R50-FPN v2,30.8,1.2,25.5,36.2
+crinoid,240,189,RetinaNet R50-FPN v2,23.0,2.0,18.0,28.1
+crinoid,240,189,FCOS R50-FPN,30.7,1.4,25.1,36.4
+crinoid,240,189,DEIMv2-M,44.2,0.8,36.8,51.5
+ragworm,19,5,YOLOv8m,23.0,1.8,-1.8,98.2
+ragworm,19,5,YOLOv9m,16.0,9.3,-2.5,68.9
+ragworm,19,5,YOLOv10m,16.3,8.1,-2.9,72.4
+ragworm,19,5,YOLO11m,20.9,9.8,-2.8,75.0
+ragworm,19,5,YOLOv12m,15.0,6.0,-4.6,67.7
+ragworm,19,5,YOLO26m,19.8,0.8,-1.7,88.3
+ragworm,19,5,RT-DETR-L,20.9,1.2,-1.6,91.5
+ragworm,19,5,RF-DETR-M,18.0,6.3,-2.8,77.0
+ragworm,19,5,Deformable DETR R50,17.8,11.1,-2.4,65.2
+ragworm,19,5,D-FINE-M,18.0,5.9,-2.6,80.4
+ragworm,19,5,Faster R-CNN R50-FPN v2,6.6,3.6,-3.4,35.6
+ragworm,19,5,RetinaNet R50-FPN v2,17.7,7.2,-2.6,72.7
+ragworm,19,5,FCOS R50-FPN,8.9,11.6,-1.2,44.1
+ragworm,19,5,DEIMv2-M,24.2,3.0,-1.3,98.0
+tunicate,42,9,YOLOv8m,23.3,19.5,2.5,51.9
+tunicate,42,9,YOLOv9m,29.8,9.8,2.7,60.2
+tunicate,42,9,YOLOv10m,21.8,13.1,0.8,49.5
+tunicate,42,9,YOLO11m,8.3,6.9,-0.5,27.5
+tunicate,42,9,YOLOv12m,33.5,3.2,5.5,63.3
+tunicate,42,9,YOLO26m,42.4,13.1,16.8,69.9
+tunicate,42,9,RT-DETR-L,45.4,6.5,17.5,69.1
+tunicate,42,9,RF-DETR-M,53.9,8.9,24.9,78.8
+tunicate,42,9,Deformable DETR R50,9.9,7.8,-1.4,30.9
+tunicate,42,9,D-FINE-M,42.6,7.7,15.3,65.1
+tunicate,42,9,Faster R-CNN R50-FPN v2,21.6,4.4,0.6,45.6
+tunicate,42,9,RetinaNet R50-FPN v2,7.0,2.5,-1.0,20.6
+tunicate,42,9,FCOS R50-FPN,33.3,9.0,6.0,60.2
+tunicate,42,9,DEIMv2-M,60.1,12.5,29.9,86.3
+sponge,436,171,YOLOv8m,62.4,1.1,56.7,68.3
+sponge,436,171,YOLOv9m,62.0,0.3,55.9,68.0
+sponge,436,171,YOLOv10m,62.1,0.9,56.3,67.8
+sponge,436,171,YOLO11m,64.8,0.3,58.9,70.9
+sponge,436,171,YOLOv12m,64.1,0.5,58.2,69.6
+sponge,436,171,YOLO26m,65.1,1.9,59.1,70.8
+sponge,436,171,RT-DETR-L,66.5,1.6,60.7,72.2
+sponge,436,171,RF-DETR-M,72.2,0.3,66.8,77.4
+sponge,436,171,Deformable DETR R50,48.7,0.7,41.6,55.0
+sponge,436,171,D-FINE-M,69.0,0.7,63.2,74.3
+sponge,436,171,Faster R-CNN R50-FPN v2,61.7,0.8,55.6,67.2
+sponge,436,171,RetinaNet R50-FPN v2,60.3,1.3,54.5,66.1
+sponge,436,171,FCOS R50-FPN,64.3,1.0,58.8,69.5
+sponge,436,171,DEIMv2-M,75.5,0.3,70.9,80.0

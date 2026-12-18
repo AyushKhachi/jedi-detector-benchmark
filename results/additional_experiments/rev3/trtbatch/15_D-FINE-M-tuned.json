@@ -1,0 +1,68 @@
+{
+ "folder": "15_D-FINE-M-tuned",
+ "model": "D-FINE-M (tuned)",
+ "8": {
+  "median_ms": 7.838719844818115,
+  "p95_ms": 9.421005010604858,
+  "images_per_s": 1020.5748079246002,
+  "io": {
+   "pixel_values": [
+    [
+     8,
+     3,
+     640,
+     640
+    ],
+    "torch.float32"
+   ],
+   "logits": [
+    [
+     8,
+     300,
+     20
+    ],
+    "torch.float32"
+   ],
+   "pred_boxes": [
+    [
+     8,
+     300,
+     4
+    ],
+    "torch.float32"
+   ]
+  }
+ },
+ "32": {
+  "median_ms": 28.77030372619629,
+  "p95_ms": 28.82160692214966,
+  "images_per_s": 1112.2579832503807,
+  "io": {
+   "pixel_values": [
+    [
+     32,
+     3,
+     640,
+     640
+    ],
+    "torch.float32"
+   ],
+   "logits": [
+    [
+     32,
+     300,
+     20
+    ],
+    "torch.float32"
+   ],
+   "pred_boxes": [
+    [
+     32,
+     300,
+     4
+    ],
+    "torch.float32"
+   ]
+  }
+ }
+}

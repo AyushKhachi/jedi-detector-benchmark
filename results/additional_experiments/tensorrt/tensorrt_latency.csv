@@ -1,0 +1,2 @@
+model,input,torch_fp32_ms,torch_fp16_ms,trt_fp32_ms,trt_fp16_ms,speedup_trt16_vs_torch32,AP_trt_fp16,AP_torch_fp32
+DEIMv2-M,1x3x640x640,13.72,13.17,6.45,7.87,1.74,56.74,56.88

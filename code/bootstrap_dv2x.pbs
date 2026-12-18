@@ -1,0 +1,19 @@
+#!/bin/bash
+# Paired bootstrap over test images (CPU only):  qsub bootstrap_job.pbs
+#PBS -N boot_dv2x
+#PBS -q workq
+#PBS -l select=1:ncpus=16:mem=48gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset
+python jedi_bootstrap.py --B 2000 --workers 16 --seeds $HOME/Jedi/Result/bootstrap_review2_deimv2/seeds --out $HOME/Jedi/Result/bootstrap_review2_deimv2
+python - <<PY
+import jedi_review2_boot_report as r, sys
+r.PAIRS=[("23_DEIMv2-M","19_YOLO26l"),("23_DEIMv2-M","20_YOLO26x"),("23_DEIMv2-M","13_RF-DETR-M")]
+sys.argv=["x","--dir","$HOME/Jedi/Result/bootstrap_review2_deimv2"]; r.main()
+PY
+echo "finished: $(date)"

@@ -1,0 +1,43 @@
+#!/bin/bash
+# J-EDI benchmark - all baseline models on one A100 of the RU GPU node (PBS Pro).
+#   qsub jedi_job.pbs                                         # all 13 models (resumes / skips finished ones)
+#   qsub -v JEDI_MODELS="04+05+07" jedi_job.pbs               # a subset ('+' separated: PBS -v uses commas itself)
+#   qsub -v JEDI_SMOKE=1 -l walltime=02:00:00 jedi_job.pbs    # pipeline test: 1 epoch on a tiny subset
+#PBS -N jedi_bench
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+
+# GPUs are NOT isolated on jiit-gpu01: use the A100 with the most free memory (never GPU 0 by default)
+export CUDA_DEVICE_ORDER=PCI_BUS_ID          # make CUDA's GPU numbering match nvidia-smi's
+export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits \
+                              | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d ' ')
+# GPU-node jobs carry an old /usr/local/cuda/lib64 that breaks pip-installed torch -> put the env's CUDA libs first
+PYV=$(python -c 'import sys; print(f"python{sys.version_info[0]}.{sys.version_info[1]}")')
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/nvidia/*/lib; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+export JEDI_DATA_ROOT=${JEDI_DATA_ROOT:-$HOME/Jedi/Dataset/JediOrganismDetectionDataset}
+export JEDI_WORK=${JEDI_WORK:-$HOME/Jedi/work}
+export JEDI_RESULTS=${JEDI_RESULTS:-$HOME/Jedi/Result/models}
+export JEDI_GPU_MEM_GB=${JEDI_GPU_MEM_GB:-32}
+export JEDI_WORKERS=4
+export JEDI_MODELS=${JEDI_MODELS:-all}
+export HF_HOME=${HF_HOME:-$HOME/Jedi/hf_cache}
+SUFFIX=""; [ "${JEDI_SMOKE:-0}" = "1" ] && SUFFIX="_smoke"
+export JEDI_RUN_DIR=$HOME/Jedi/Result/runs/$(date +%Y%m%d_%H%M)_job${PBS_JOBID%%.*}${SUFFIX}
+mkdir -p $JEDI_RUN_DIR
+
+echo "job $PBS_JOBID on $(hostname) | GPU $CUDA_VISIBLE_DEVICES | models $JEDI_MODELS | smoke ${JEDI_SMOKE:-0}"
+echo "run folder: $JEDI_RUN_DIR"
+nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv
+
+jupyter nbconvert --to notebook --execute JEDI_All_Models_HPC.ipynb \
+    --output-dir $JEDI_RUN_DIR --output JEDI_All_Models_HPC_done.ipynb \
+    --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=python3
+echo "finished: $(date)"

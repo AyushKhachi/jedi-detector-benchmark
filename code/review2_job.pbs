@@ -1,0 +1,34 @@
+#!/bin/bash
+# Review round 2: scale study (YOLO26l/x), repeat-factor sampling (YOLO26m-RFS), pretraining ablation (D-FINE-M O365).
+#   qsub -v SEED=42,MODELS="19_YOLO26l 20_YOLO26x 21_YOLO26m-RFS" review2_job.pbs
+#PBS -N jedi_rev2
+#PBS -q gpu
+#PBS -l select=1:ncpus=3:ngpus=1:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits \
+                              | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d ' ')
+PYV=$(python -c 'import sys; print(f"python{sys.version_info[0]}.{sys.version_info[1]}")')
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/nvidia/*/lib; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset
+export JEDI_WORK=$HOME/Jedi/work_review2/seed$SEED
+export JEDI_RESULTS=$HOME/Jedi/Result/review2/seed$SEED
+export JEDI_GPU_MEM_GB=40 JEDI_WORKERS=3 JEDI_SEED=$SEED
+export HF_HOME=$HOME/Jedi/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+mkdir -p $JEDI_RESULTS
+echo "job $PBS_JOBID on $(hostname) | GPU $CUDA_VISIBLE_DEVICES | seed $SEED | models $MODELS | $(date)"
+nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv
+
+for m in $MODELS; do
+    echo "$(date '+%F %T') START $m"
+    python -u run_benchmark.py --model $m --work $JEDI_WORK --results $JEDI_RESULTS > $JEDI_RESULTS/$m.log 2>&1
+    echo "$(date '+%F %T') END   $m (exit $?) | $(grep -A2 '"AP"' $JEDI_RESULTS/$m.log | head -3 | tr -d '\n ')"
+done
+echo "finished: $(date)"

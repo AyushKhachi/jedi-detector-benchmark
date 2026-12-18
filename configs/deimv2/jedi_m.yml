@@ -1,0 +1,54 @@
+# DEIMv2-M (ViT-Tiny+ distilled from DINOv3-S) on J-EDI, fine-tuned from the official COCO checkpoint (-t).
+# Official M recipe scaled to 80 epochs (D-FINE-M schedule length) and batch 16 (linear LR scaling from bs 32).
+__include__:
+- ./deimv2_dinov3_m_coco.yml
+num_classes: 20
+remap_mscoco_category: false
+output_dir: ~/Jedi/work_deimv2/runs/default
+checkpoint_freq: 100
+DINOv3STAs:
+  weights_path: null          # backbone weights come from the full COCO checkpoint via -t
+
+optimizer:
+  type: AdamW
+  params:
+    - params: '^(?=.*.dinov3)(?!.*(?:norm|bn|bias)).*$'
+      lr: 0.0000125
+    - params: '^(?=.*.dinov3)(?=.*(?:norm|bn|bias)).*$'
+      lr: 0.0000125
+      weight_decay: 0.
+    - params: '^(?=.*(?:sta|encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+  lr: 0.00025
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
+
+epoches: 80
+flat_epoch: 44                # 4 + 80 // 2 (official rule of thumb)
+no_aug_epoch: 8
+warmup_iter: 500             # official 2000 iters = ~0.5 COCO epoch; 500 = 1.6 J-EDI epochs, as for D-FINE-M
+
+train_dataloader:
+  total_batch_size: 16
+  num_workers: 3
+  dataset:
+    img_folder: ~/Jedi/Dataset/JediOrganismDetectionDataset/coco_train_data/images
+    ann_file: ~/Jedi/work_deimv2/data/train_0based.json
+    transforms:
+      policy:
+        epoch: [4, 44, 72]
+  collate_fn:
+    mixup_epochs: [4, 44]
+    stop_epoch: 72
+    copyblend_epochs: [4, 72]
+
+val_dataloader:
+  total_batch_size: 32
+  num_workers: 3
+  dataset:
+    img_folder: ~/Jedi/Dataset/JediOrganismDetectionDataset/coco_valid_data/images
+    ann_file: ~/Jedi/work_deimv2/data/valid_0based.json
+
+DEIMCriterion:
+  matcher:
+    matcher_change_epoch: 64  # 80/102 of the official schedule

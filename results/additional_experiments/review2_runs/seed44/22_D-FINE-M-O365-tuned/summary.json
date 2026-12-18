@@ -1,0 +1,185 @@
+{
+ "model": "D-FINE-M O365 (tuned)",
+ "family": "transformers",
+ "test": {
+  "model": "D-FINE-M O365 (tuned)",
+  "split": "test",
+  "AP": 0.509830375736933,
+  "AP50": 0.6627914187075513,
+  "AP75": 0.5485703277015925,
+  "APs": 0.2846410542707804,
+  "APm": 0.48715612617213594,
+  "APl": 0.5935006954665706,
+  "AR1": 0.6043351611407106,
+  "AR10": 0.764356138447493,
+  "AR100": 0.784287272739191,
+  "ARs": 0.5642987705224314,
+  "ARm": 0.7783335138462459,
+  "ARl": 0.8562973415314141,
+  "AP_rare": 0.4173111561276185,
+  "AP_common": 0.5296029300304984,
+  "AP_frequent": 0.6077211963202689,
+  "AP50_rare": 0.5296664880837152,
+  "AP50_common": 0.6805153654255842,
+  "AP50_frequent": 0.8208080068320689,
+  "AP_organisms_only": 0.503308846865308,
+  "AP50_organisms_only": 0.6542415608028931,
+  "P@bestF1_macro": 0.7484072892283686,
+  "R@bestF1_macro": 0.5668315348708106,
+  "F1_macro": 0.6450856595262526,
+  "P@bestF1_micro": 0.8399892066918511,
+  "R@bestF1_micro": 0.6852300242130751,
+  "F1_micro": 0.7547581520084814,
+  "best_conf_threshold": 0.71,
+  "num_detections": 240321,
+  "tide": {
+   "main": {
+    "Cls": 10.183789463529592,
+    "Loc": 1.4432331425888805,
+    "Both": 0.4901571404357412,
+    "Dupe": 0.18185256960710205,
+    "Bkg": 2.2747271087134635,
+    "Miss": 1.109795766046659
+   },
+   "special": {
+    "FalsePos": 29.463432386670604,
+    "FalseNeg": 2.7406032335376977
+   }
+  }
+ },
+ "valid": {
+  "model": "D-FINE-M O365 (tuned)",
+  "split": "valid",
+  "AP": 0.5068381590968527,
+  "AP50": 0.6691909313196204,
+  "AP75": 0.5564798977097413,
+  "APs": 0.3609122545331939,
+  "APm": 0.46304158812893725,
+  "APl": 0.6690642047916602,
+  "AR1": 0.5609888513380021,
+  "AR10": 0.7196213470108028,
+  "AR100": 0.7491215933423454,
+  "ARs": 0.5747922736158031,
+  "ARm": 0.7218787739288415,
+  "ARl": 0.8616911036800451,
+  "AP_rare": 0.38648726816416684,
+  "AP_common": 0.5578140638502022,
+  "AP_frequent": 0.5937679587972535,
+  "AP50_rare": 0.5301967054160307,
+  "AP50_common": 0.7154597032291583,
+  "AP50_frequent": 0.7897528125293856,
+  "AP_organisms_only": 0.5011629883303632,
+  "AP50_organisms_only": 0.6621295362580044,
+  "P@bestF1_macro": 0.6229575291800311,
+  "R@bestF1_macro": 0.6611788761147144,
+  "F1_macro": 0.6414993874348779,
+  "P@bestF1_micro": 0.7019832985386222,
+  "R@bestF1_micro": 0.7590293453724605,
+  "F1_micro": 0.7293926242296125,
+  "best_conf_threshold": 0.48,
+  "num_detections": 83473,
+  "tide": {
+   "main": {
+    "Cls": 11.423784807039766,
+    "Loc": 2.73855219531778,
+    "Both": 0.4517555754131166,
+    "Dupe": 0.1610195154910059,
+    "Bkg": 2.1373367193589274,
+    "Miss": 0.9996279682847131
+   },
+   "special": {
+    "FalsePos": 26.126296524060393,
+    "FalseNeg": 4.918730435947708
+   }
+  }
+ },
+ "efficiency": {
+  "params_M": 19.470908,
+  "flops_input": "640x640",
+  "gflops": 60.2181504,
+  "gpu_load_before_benchmark": [
+   {
+    "index": 4,
+    "util_pct": 60,
+    "mem_used_MB": 3802,
+    "mem_total_MB": 81920
+   }
+  ],
+  "fp32": {
+   "precision": "fp32",
+   "latency_ms_mean": 36.115968907251954,
+   "latency_ms_std": 9.762787785043209,
+   "latency_ms_median": 29.993866570293903,
+   "latency_ms_p95": 47.29479094967246,
+   "fps": 27.688582924856924,
+   "peak_gpu_mem_MB": 193.12744140625,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "fp16": {
+   "precision": "fp16",
+   "latency_ms_mean": 32.28584841825068,
+   "latency_ms_std": 7.518106686277484,
+   "latency_ms_median": 28.84849812835455,
+   "latency_ms_p95": 52.07986161112785,
+   "fps": 30.97332264729075,
+   "peak_gpu_mem_MB": 187.7890625,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+ },
+ "training": {
+  "model": "dfine_m_o365_tuned",
+  "recipe": {
+   "epochs": 80,
+   "batch": 16,
+   "opt": "adamw",
+   "lr": 0.0002,
+   "ref_bs": 32,
+   "wd": 0.0001,
+   "milestones": [
+    72
+   ],
+   "clip": 0.1,
+   "warmup": 500,
+   "lr_scale": "sqrt",
+   "aug": "strong",
+   "no_aug_last": 8,
+   "ema": 0.9999
+  },
+  "lr": 0.0001414213562373095,
+  "total_batch": 16,
+  "world_size": 1,
+  "epochs_run": 80,
+  "best_epoch": 67,
+  "best_val_AP": 0.5080753576320578,
+  "train_hours": 9.14752368622356,
+  "amp": true,
+  "resumed": false,
+  "train_min_sizes": null,
+  "augmentation": "horizontal flip + photometric distort, zoom-out (<=1.5x), random crop (50-100 %) for epochs 1-72",
+  "ema_decay": 0.9999,
+  "lr_scaling": "sqrt",
+  "framework": "transformers",
+  "gpus": 1,
+  "wall_hours_incl_setup": 9.1512876229816,
+  "train_segments": 1,
+  "checkpoint": "ustc-community/dfine-medium-obj2coco",
+  "hardware": "1 x NVIDIA A100-SXM4-80GB (shared node, RU cluster)"
+ },
+ "system": {
+  "python": "3.11.17",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpus": [
+   "NVIDIA A100-SXM4-80GB"
+  ],
+  "torchvision": "0.21.0+cu124",
+  "ultralytics": "8.4.183",
+  "transformers": "5.20.2",
+  "numpy": "2.4.6"
+ },
+ "smoke_test": false,
+ "pipeline_hours_this_job": 9.200159967276786
+}

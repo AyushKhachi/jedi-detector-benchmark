@@ -1,0 +1,71 @@
+set,classes,n_classes,model,mean,sd,lo,hi
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,YOLOv8m,33.92,2.77,26.42,43.29
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,YOLOv9m,33.2,4.57,25.58,43.13
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,YOLOv10m,33.12,2.65,26.38,42.76
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,YOLO11m,31.64,2.01,24.82,40.83
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,YOLOv12m,34.42,1.23,27.06,43.72
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,YOLO26m,38.05,3.62,30.32,47.96
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,RT-DETR-L,42.29,0.26,34.85,52.28
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,RF-DETR-M,43.68,2.24,35.41,53.26
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,Deformable DETR R50,24.36,4.24,17.74,32.77
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,D-FINE-M,38.36,2.97,30.11,48.1
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,Faster R-CNN R50-FPN v2,34.35,0.79,28.36,40.83
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,RetinaNet R50-FPN v2,31.26,2.9,24.28,39.91
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,FCOS R50-FPN,33.89,1.89,27.52,41.19
+rare (<100 train; paper),"sea-spider, shark, ray, octopus, urchin, ragworm, tunicate",7,DEIMv2-M,47.58,1.61,39.3,57.72
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,YOLOv8m,30.72,2.73,21.13,44.47
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,YOLOv9m,30.79,6.11,20.54,44.03
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,YOLOv10m,29.77,3.02,20.78,42.95
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,YOLO11m,28.37,3.28,19.72,40.88
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,YOLOv12m,31.63,1.04,22.06,44.22
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,YOLO26m,35.27,4.55,25.11,48.32
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,RT-DETR-L,40.05,0.65,29.76,53.92
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,RF-DETR-M,41.42,2.37,30.86,54.99
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,Deformable DETR R50,21.75,5.11,13.71,32.85
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,D-FINE-M,35.26,2.14,24.97,48.39
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,Faster R-CNN R50-FPN v2,29.49,0.93,21.67,38.43
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,RetinaNet R50-FPN v2,28.36,2.82,19.86,40.08
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,FCOS R50-FPN,30.41,3.03,22.02,40.35
+rare (<50 train),"sea-spider, shark, ray, ragworm, tunicate",5,DEIMv2-M,44.78,2.41,33.96,59.07
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,YOLOv8m,38.09,2.27,31.97,45.91
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,YOLOv9m,37.24,4.42,30.62,45.39
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,YOLOv10m,37.01,2.67,31.29,44.85
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,YOLO11m,36.19,1.7,30.43,43.51
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,YOLOv12m,38.43,1.07,32.39,45.95
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,YOLO26m,41.78,3.06,35.38,49.48
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,RT-DETR-L,46.55,0.46,40.28,54.37
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,RF-DETR-M,47.68,1.75,40.94,55.62
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,Deformable DETR R50,29.16,3.14,23.91,35.88
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,D-FINE-M,43.32,2.96,36.14,51.17
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,Faster R-CNN R50-FPN v2,39.02,0.72,33.95,44.57
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,RetinaNet R50-FPN v2,36.08,2.34,30.14,43.15
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,FCOS R50-FPN,37.99,1.38,32.66,43.79
+rare (<150 train),"sea-spider, shark, ray, squid, octopus, comb-jelly, urchin, ragworm, tunicate",9,DEIMv2-M,51.49,1.03,44.81,59.26
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,YOLOv8m,38.22,1.28,31.68,44.6
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,YOLOv9m,37.31,2.59,30.42,43.82
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,YOLOv10m,38.75,1.12,32.53,44.59
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,YOLO11m,38.45,0.87,31.85,44.6
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,YOLOv12m,38.48,1.78,32.17,44.61
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,YOLO26m,40.82,2.46,33.85,47.78
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,RT-DETR-L,45.95,1.01,39.66,52.02
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,RF-DETR-M,46.77,3.11,39.12,54.28
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,Deformable DETR R50,28.56,3.06,22.67,34.63
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,D-FINE-M,41.58,2.97,34.0,49.01
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,Faster R-CNN R50-FPN v2,42.45,0.86,36.38,48.67
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,RetinaNet R50-FPN v2,38.81,2.81,31.55,45.9
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,FCOS R50-FPN,39.01,0.97,32.59,45.46
+"rare (<100 train), >=10 test boxes","sea-spider, shark, ray, octopus, urchin",5,DEIMv2-M,49.76,0.57,42.71,56.51
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,YOLOv8m,47.85,0.3,45.55,50.15
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,YOLOv9m,47.84,1.16,45.39,50.37
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,YOLOv10m,47.97,0.47,45.71,50.16
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,YOLO11m,48.02,0.32,45.71,50.2
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,YOLOv12m,48.29,0.25,46.08,50.59
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,YOLO26m,50.28,0.6,47.92,52.69
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,RT-DETR-L,52.28,0.62,49.88,54.64
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,RF-DETR-M,56.02,0.83,53.38,58.54
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,Deformable DETR R50,37.25,1.13,35.06,39.47
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,D-FINE-M,52.47,1.22,49.78,55.11
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,Faster R-CNN R50-FPN v2,48.81,0.64,46.56,51.06
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,RetinaNet R50-FPN v2,45.53,1.09,43.14,48.07
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,FCOS R50-FPN,47.47,0.42,45.17,49.73
+all classes with >=10 test boxes,"machine, shrimp, crab, squat-lobster, sea-spider, fish, shark, ray, squid, octopus, coral/sea-anemone, jellyfish, comb-jelly, sea-cucumber, urchin, starfish, crinoid, sponge",18,DEIMv2-M,58.51,0.36,56.1,60.86

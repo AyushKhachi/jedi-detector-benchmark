@@ -1,0 +1,7 @@
+{
+ "DINOv2 ViT-S/14": "~/Jedi/Result/rev3/probe/feat_DINOv2.npz",
+ "ResNet-50 (IN-1k)": "~/Jedi/Result/rev3/probe/feat_ResNet-50.npz",
+ "HGNetv2-B2 (D-FINE-M, COCO)": "~/Jedi/Result/rev3/probe/feat_HGNetv2-B2.npz",
+ "YOLO26m backbone (COCO)": "~/Jedi/Result/rev3/probe/feat_YOLO26m.npz",
+ "ViT-Tiny+ DINOv3-distilled (DEIMv2-M, COCO)": "~/Jedi/Result/rev3/probe/feat_ViT-Tiny+.npz"
+}

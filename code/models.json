@@ -1,0 +1,249 @@
+[
+ {
+  "folder": "01_FasterRCNN_R50-FPN-v2",
+  "name": "Faster R-CNN R50-FPN v2",
+  "kind": "tv",
+  "key": "fasterrcnn",
+  "paradigm": "Two-stage, anchor-based CNN",
+  "paper": "Ren et al., NeurIPS 2015 / TPAMI 2017; Li et al. 2021 (v2 recipe)",
+  "hours": "~3-4 h (24 epochs, 2xT4)",
+  "group": "CNN"
+ },
+ {
+  "folder": "02_RetinaNet_R50-FPN-v2",
+  "name": "RetinaNet R50-FPN v2",
+  "kind": "tv",
+  "key": "retinanet",
+  "paradigm": "One-stage, anchor-based CNN (focal loss)",
+  "paper": "Lin et al., ICCV 2017",
+  "hours": "~3-4 h (24 epochs, 2xT4)",
+  "group": "CNN"
+ },
+ {
+  "folder": "03_FCOS_R50-FPN",
+  "name": "FCOS R50-FPN",
+  "kind": "tv",
+  "key": "fcos",
+  "paradigm": "One-stage, anchor-free CNN",
+  "paper": "Tian et al., ICCV 2019",
+  "hours": "~3-4 h (24 epochs, 2xT4)",
+  "group": "CNN"
+ },
+ {
+  "folder": "04_YOLOv8m",
+  "name": "YOLOv8m",
+  "kind": "ul",
+  "key": "yolov8m.pt",
+  "arch": "yolo",
+  "paradigm": "Real-time one-stage CNN, anchor-free decoupled head",
+  "paper": "Jocher et al., Ultralytics 2023",
+  "hours": "~2-3 h (100 epochs, 2xT4)",
+  "group": "YOLO"
+ },
+ {
+  "folder": "05_YOLOv9m",
+  "name": "YOLOv9m",
+  "kind": "ul",
+  "key": "yolov9m.pt",
+  "arch": "yolo",
+  "paradigm": "Real-time CNN with PGI / GELAN",
+  "paper": "Wang et al., ECCV 2024",
+  "hours": "~3-4 h (100 epochs, 2xT4)",
+  "group": "YOLO"
+ },
+ {
+  "folder": "06_YOLOv10m",
+  "name": "YOLOv10m",
+  "kind": "ul",
+  "key": "yolov10m.pt",
+  "arch": "yolo",
+  "paradigm": "Real-time CNN, NMS-free (consistent dual assignment)",
+  "paper": "Wang et al., NeurIPS 2024",
+  "hours": "~2-3 h (100 epochs, 2xT4)",
+  "group": "YOLO"
+ },
+ {
+  "folder": "07_YOLO11m",
+  "name": "YOLO11m",
+  "kind": "ul",
+  "key": "yolo11m.pt",
+  "arch": "yolo",
+  "paradigm": "Real-time CNN with C3k2 / C2PSA attention",
+  "paper": "Jocher & Qiu, Ultralytics 2024 (Khanam & Hussain 2024)",
+  "hours": "~2-3 h (100 epochs, 2xT4)",
+  "group": "YOLO"
+ },
+ {
+  "folder": "08_YOLOv12m",
+  "name": "YOLOv12m",
+  "kind": "ul",
+  "key": "yolo12m.pt",
+  "arch": "yolo",
+  "paradigm": "Attention-centric real-time detector (area attention, R-ELAN)",
+  "paper": "Tian et al., NeurIPS 2025",
+  "hours": "~3-5 h (100 epochs, 2xT4)",
+  "group": "YOLO"
+ },
+ {
+  "folder": "09_YOLO26m",
+  "name": "YOLO26m",
+  "kind": "ul",
+  "key": "yolo26m.pt",
+  "arch": "yolo",
+  "paradigm": "Real-time CNN, end-to-end NMS-free, DFL-free, MuSGD",
+  "paper": "Ultralytics 2026 (Sapkota et al., arXiv 2025)",
+  "hours": "~2-3 h (100 epochs, 2xT4)",
+  "group": "YOLO"
+ },
+ {
+  "folder": "10_RT-DETR-L",
+  "name": "RT-DETR-L",
+  "kind": "ul",
+  "key": "rtdetr-l.pt",
+  "arch": "rtdetr",
+  "paradigm": "Real-time detection transformer (hybrid encoder, NMS-free)",
+  "paper": "Zhao et al., CVPR 2024",
+  "hours": "~4-6 h (100 epochs, 2xT4)",
+  "group": "DETR"
+ },
+ {
+  "folder": "11_Deformable-DETR_R50",
+  "name": "Deformable DETR R50",
+  "kind": "hf",
+  "key": "deformable_detr",
+  "paradigm": "Transformer, multi-scale deformable attention, NMS-free",
+  "paper": "Zhu et al., ICLR 2021",
+  "hours": "~5-7 h (50 epochs, 2xT4)",
+  "group": "DETR"
+ },
+ {
+  "folder": "12_D-FINE-M",
+  "name": "D-FINE-M",
+  "kind": "hf",
+  "key": "dfine_m",
+  "paradigm": "Real-time DETR with fine-grained distribution refinement",
+  "paper": "Peng et al., ICLR 2025",
+  "hours": "~3-5 h (50 epochs, 2xT4)",
+  "group": "DETR"
+ },
+ {
+  "folder": "13_RF-DETR-M",
+  "name": "RF-DETR-M",
+  "kind": "rf",
+  "key": "RFDETRMedium",
+  "paradigm": "Real-time DETR with DINOv2 backbone (NAS-derived)",
+  "paper": "Robinson et al., ICLR 2026",
+  "hours": "~3-5 h (50 epochs, 2xT4)",
+  "group": "DETR"
+ },
+ {
+  "folder": "14_Deformable-DETR_R50-tuned",
+  "name": "Deformable DETR R50 (tuned)",
+  "kind": "hf",
+  "key": "deformable_detr_tuned",
+  "paradigm": "Transformer, multi-scale deformable attention, NMS-free - tuned recipe (100 ep, sqrt lr, strong aug, EMA)",
+  "paper": "Zhu et al., ICLR 2021",
+  "hours": "~8-10 h (100 epochs, 1xA100)",
+  "group": "DETR",
+  "tunes": "11_Deformable-DETR_R50"
+ },
+ {
+  "folder": "15_D-FINE-M-tuned",
+  "name": "D-FINE-M (tuned)",
+  "kind": "hf",
+  "key": "dfine_m_tuned",
+  "paradigm": "Real-time DETR with fine-grained distribution refinement - tuned recipe (80 ep, strong aug, EMA)",
+  "paper": "Peng et al., ICLR 2025",
+  "hours": "~3-4 h (80 epochs, 1xA100)",
+  "group": "DETR",
+  "tunes": "12_D-FINE-M"
+ },
+ {
+  "folder": "16_FasterRCNN_R50-FPN-v2-tuned",
+  "name": "Faster R-CNN R50-FPN v2 (tuned)",
+  "kind": "tv",
+  "key": "fasterrcnn_tuned",
+  "paradigm": "Two-stage, anchor-based CNN - tuned recipe (36 ep, strong aug, EMA)",
+  "paper": "Ren et al., NeurIPS 2015 / TPAMI 2017; Li et al. 2021 (v2 recipe)",
+  "hours": "~2-7 h (36 epochs, 1xA100)",
+  "group": "CNN",
+  "tunes": "01_FasterRCNN_R50-FPN-v2"
+ },
+ {
+  "folder": "17_RetinaNet_R50-FPN-v2-tuned",
+  "name": "RetinaNet R50-FPN v2 (tuned)",
+  "kind": "tv",
+  "key": "retinanet_tuned",
+  "paradigm": "One-stage, anchor-based CNN (focal loss) - tuned recipe (36 ep, strong aug, EMA)",
+  "paper": "Lin et al., ICCV 2017",
+  "hours": "~2-7 h (36 epochs, 1xA100)",
+  "group": "CNN",
+  "tunes": "02_RetinaNet_R50-FPN-v2"
+ },
+ {
+  "folder": "18_FCOS_R50-FPN-tuned",
+  "name": "FCOS R50-FPN (tuned)",
+  "kind": "tv",
+  "key": "fcos_tuned",
+  "paradigm": "One-stage, anchor-free CNN - tuned recipe (36 ep, strong aug, EMA)",
+  "paper": "Tian et al., ICCV 2019",
+  "hours": "~2-7 h (36 epochs, 1xA100)",
+  "group": "CNN",
+  "tunes": "03_FCOS_R50-FPN"
+ },
+ {
+  "folder": "19_YOLO26l",
+  "name": "YOLO26l",
+  "kind": "ul",
+  "key": "yolo26l.pt",
+  "arch": "yolo",
+  "paradigm": "YOLO26, large (scale study)",
+  "paper": "Ultralytics 2026",
+  "hours": "~3-4 h",
+  "group": "YOLO"
+ },
+ {
+  "folder": "20_YOLO26x",
+  "name": "YOLO26x",
+  "kind": "ul",
+  "key": "yolo26x.pt",
+  "arch": "yolo",
+  "paradigm": "YOLO26, extra large (scale study)",
+  "paper": "Ultralytics 2026",
+  "hours": "~5-7 h",
+  "group": "YOLO"
+ },
+ {
+  "folder": "21_YOLO26m-RFS",
+  "name": "YOLO26m (RFS)",
+  "kind": "ul",
+  "key": "yolo26m.pt",
+  "arch": "yolo",
+  "rfs_t": 0.05,
+  "paradigm": "YOLO26m with repeat-factor sampling (long-tail remedy)",
+  "paper": "Gupta et al., CVPR 2019 (RFS)",
+  "hours": "~3 h",
+  "group": "YOLO"
+ },
+ {
+  "folder": "22_D-FINE-M-O365-tuned",
+  "name": "D-FINE-M O365 (tuned)",
+  "kind": "hf",
+  "key": "dfine_m_o365_tuned",
+  "paradigm": "D-FINE-M, Objects365->COCO pretraining (pretraining ablation)",
+  "paper": "Peng et al., ICLR 2025",
+  "hours": "~12 h",
+  "group": "DETR",
+  "tunes": "12_D-FINE-M"
+ },
+ {
+  "folder": "23_DEIMv2-M",
+  "name": "DEIMv2-M",
+  "kind": "deimv2",
+  "key": "deimv2_dinov3_m",
+  "paradigm": "Real-time DETR (DEIM training, D-FINE decoder) with a ViT-Tiny+ backbone distilled from DINOv3-S",
+  "paper": "Huang et al., 2025 (arXiv:2509.20787)",
+  "hours": "~8 h (80 epochs, 1xA100)",
+  "group": "DETR"
+ }
+]

@@ -1,0 +1,36 @@
+__include__:
+- ./deimv2_dinov3_m_coco.yml
+num_classes: 20
+remap_mscoco_category: false
+output_dir: ~/Jedi/work_deimv2/smoke
+epoches: 1
+flat_epoch: 1
+no_aug_epoch: 0
+DINOv3STAs:
+  weights_path: null
+train_dataloader:
+  total_batch_size: 4
+  num_workers: 0
+  dataset:
+    img_folder: ~/Jedi/Dataset/JediOrganismDetectionDataset/coco_train_data/images
+    ann_file: ~/Jedi/work_deimv2/data/smoke16.json
+    transforms:
+      policy:
+        epoch:
+        - 0
+        - 1
+        - 2
+  collate_fn:
+    mixup_epochs:
+    - 0
+    - 1
+    copyblend_epochs:
+    - 0
+    - 1
+    stop_epoch: 1
+val_dataloader:
+  total_batch_size: 4
+  num_workers: 0
+  dataset:
+    img_folder: ~/Jedi/Dataset/JediOrganismDetectionDataset/coco_train_data/images
+    ann_file: ~/Jedi/work_deimv2/data/smoke16.json

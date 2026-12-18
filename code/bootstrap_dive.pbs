@@ -1,0 +1,14 @@
+#!/bin/bash
+# Paired bootstrap over test images (CPU only):  qsub bootstrap_job.pbs
+#PBS -N boot_dive
+#PBS -q workq
+#PBS -l select=1:ncpus=32:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset
+python jedi_bootstrap.py --B 2000 --workers 32 --unit dive --out $HOME/Jedi/Result/bootstrap_dive && python jedi_bootstrap_report.py --dir $HOME/Jedi/Result/bootstrap_dive
+echo "finished: $(date)"

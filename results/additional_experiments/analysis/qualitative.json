@@ -1,0 +1,44 @@
+{
+ "picked": [
+  {
+   "row": "a",
+   "type": "both_right",
+   "image_id": 1979,
+   "file": "KAIKO0267BCSV203_480.jpg"
+  },
+  {
+   "row": "b",
+   "type": "both_right",
+   "image_id": 1570,
+   "file": "HPD0835HDDB1011_719.jpg"
+  },
+  {
+   "row": "c",
+   "type": "rf_right",
+   "image_id": 565,
+   "file": "2K1314SHDB409_1816.jpg"
+  },
+  {
+   "row": "d",
+   "type": "rf_right",
+   "image_id": 522,
+   "file": "2K1233CCDDB109_240.jpg"
+  },
+  {
+   "row": "e",
+   "type": "both_cls",
+   "image_id": 182,
+   "file": "2K0636OTHSV2012_2700.jpg"
+  },
+  {
+   "row": "f",
+   "type": "small_miss",
+   "image_id": 112,
+   "file": "2K0517OUTSV1010_360.jpg"
+  }
+ ],
+ "thresholds": {
+  "09_YOLO26m": 0.25,
+  "13_RF-DETR-M": 0.64
+ }
+}

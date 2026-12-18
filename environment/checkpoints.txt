@@ -1,0 +1,18 @@
+# Pretrained checkpoints used as fine-tuning starting points (sha256, file)
+6de60b10d4bc566f00cda0f5b4d64afe4b66d48dc9695d2171effb7859d8e73f  work/weights/rtdetr-l.pt
+d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95  work/weights/yolo11m.pt
+4c6d179786eddf6134ee469ae2f4ce04cbe4e9d1a47d6b669d9cd6b9c6c513d8  work/weights/yolo12m.pt
+401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7  work/weights/yolo26m.pt
+6dc78f7a88591cec1e8716b8f5c7e3aefa9206684f025d202be34439ccb329a0  work/weights/yolov10m.pt
+5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5  work/weights/yolov8m.pt
+be7ac91362bd81dfa901077706d634e571c1ff7f3886b3aac6a0e97eff2f5440  work/weights/yolov9m.pt
+99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7  ~/.cache/torch/hub/checkpoints/fcos_resnet50_fpn_coco-99b0c9b7.pth
+dd69338a24b8d7381807e247652bdc356325bcbaf1cd3e092e00e0a1a58706bf  ~/.cache/torch/hub/checkpoints/fasterrcnn_resnet50_fpn_v2_coco-dd69338a.pth
+5905b1c544219215e544dbe319720397bc4e68de61a733a59350d7976645b769  ~/.cache/torch/hub/checkpoints/retinanet_resnet50_fpn_v2_coco-5905b1c5.pth
+
+# Hugging Face snapshots (repo, commit)
+SenseTime/deformable-detr 83ecd26945199939cb82806f988debdb71e6f43e
+ustc-community/dfine-medium-coco 4ab9f5e466432f4fcf9a9a023da6aa5ecc9c9829
+
+# DEIMv2-M (official COCO checkpoint, starting point of fine-tuning)
+3352880199a6611e0eef2150f8bc63f320b0ab825c5d17af6e18fb86dae65aaa  work_deimv2/ckpt/deimv2_dinov3_m_coco_hf.pth

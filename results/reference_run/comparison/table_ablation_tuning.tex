@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Shared recipe vs tuned recipe for the detection transformers whose shared-recipe run under-performed (test AP, \%; dAP = tuned $-$ shared). The main tables use the tuned runs.}
+\label{tab:ablation_tuning}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllllllll}
+\toprule
+Model & Recipe & Epochs & Optimiser & Augmentation & EMA & Best\_epoch & val\_AP & AP & AP50 & AP\_rare & dAP \\
+\midrule
+Deformable DETR R50 & shared & 50 & AdamW, lr 5.0e-05 & horizontal flip & no & 42 & 26.6 & 23.6 & 35.8 & 10.4 & -- \\
+Deformable DETR R50 & tuned & 100 & AdamW, lr 1.0e-04 & horizontal flip + photometric distort, zoom-out ($\leq$1.5x), random crop (50-100 \%) for epochs 1-100 & 0.9999 & 96 & 35.2 & 33.6 & 52.6 & 22.3 & 10.0 \\
+D-FINE-M & shared & 50 & AdamW, lr 1.0e-04 & horizontal flip & no & 19 & 39.9 & 37.0 & 49.3 & 19.9 & -- \\
+D-FINE-M & tuned & 80 & AdamW, lr 1.4e-04 & horizontal flip + photometric distort, zoom-out ($\leq$1.5x), random crop (50-100 \%) for epochs 1-72 & 0.9999 & 80 & 52.0 & 49.6 & 64.6 & 34.8 & 12.6 \\
+Faster R-CNN R50-FPN v2 & shared & 24 & SGD, lr 1.0e-02 & horizontal flip + multi-scale (short side 352-480) & no & 24 & 41.8 & 42.4 & 59.8 & 30.6 & -- \\
+Faster R-CNN R50-FPN v2 & tuned & 36 & SGD, lr 1.0e-02 & horizontal flip + multi-scale (short side 352-480) + photometric distort, zoom-out ($\leq$1.5x), random crop (50-100 \%) for epochs 1-36 & 0.9999 & 36 & 46.8 & 45.1 & 64.1 & 34.1 & 2.6 \\
+RetinaNet R50-FPN v2 & shared & 24 & SGD, lr 5.0e-03 & horizontal flip + multi-scale (short side 352-480) & no & 21 & 35.0 & 36.6 & 52.1 & 22.5 & -- \\
+RetinaNet R50-FPN v2 & tuned & 36 & SGD, lr 5.0e-03 & horizontal flip + multi-scale (short side 352-480) + photometric distort, zoom-out ($\leq$1.5x), random crop (50-100 \%) for epochs 1-36 & 0.9999 & 27 & 40.4 & 41.3 & 57.6 & 28.4 & 4.7 \\
+FCOS R50-FPN & shared & 24 & SGD, lr 5.0e-03 & horizontal flip + multi-scale (short side 352-480) & no & 23 & 39.7 & 40.0 & 56.2 & 26.6 & -- \\
+FCOS R50-FPN & tuned & 36 & SGD, lr 5.0e-03 & horizontal flip + multi-scale (short side 352-480) + photometric distort, zoom-out ($\leq$1.5x), random crop (50-100 \%) for epochs 1-36 & 0.9999 & 31 & 44.2 & 43.8 & 61.2 & 30.5 & 3.8 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

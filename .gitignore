@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.onnx
+*.engine
+*.o[0-9]*
+work*/
+Result/
+Dataset/
+jedi-benchmark-predictions*/
+*.zip

@@ -1,0 +1,36 @@
+#!/bin/bash
+# Recipe ablation: YOLOv8m and YOLO26m retrained with mosaic augmentation OFF (seed 42, everything else = paper recipe).
+# Seed-42 YOLO runs reproduce the reference run exactly, so the difference to the reference run is the mosaic effect.
+#   qsub mosaic_off_job.pbs
+#PBS -N jedi_mosaic_off
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits \
+                              | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d ' ')
+PYV=$(python -c 'import sys; print(f"python{sys.version_info[0]}.{sys.version_info[1]}")')
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/nvidia/*/lib; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset
+export JEDI_WORK=$HOME/Jedi/work_ablation/mosaic_off
+export JEDI_RESULTS=$HOME/Jedi/Result/ablation_mosaic_off
+export JEDI_GPU_MEM_GB=32 JEDI_WORKERS=4 JEDI_SEED=42
+export JEDI_UL_OVERRIDES='{"mosaic": 0.0}'
+export HF_HOME=$HOME/Jedi/hf_cache
+mkdir -p $JEDI_RESULTS
+echo "job $PBS_JOBID on $(hostname) | GPU $CUDA_VISIBLE_DEVICES | overrides $JEDI_UL_OVERRIDES | $(date)"
+nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv
+
+for m in 09_YOLO26m 04_YOLOv8m; do
+    echo "$(date '+%F %T') START $m"
+    python -u run_benchmark.py --model $m --work $JEDI_WORK --results $JEDI_RESULTS > $JEDI_RESULTS/$m.log 2>&1
+    echo "$(date '+%F %T') END   $m (exit $?) | $(grep -A2 '"AP"' $JEDI_RESULTS/$m.log | head -3 | tr -d '\n ')"
+done
+echo "finished: $(date)"

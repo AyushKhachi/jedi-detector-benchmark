@@ -1,0 +1,21 @@
+#!/bin/bash
+# SAHI sliced inference (stage 1, GPU) for the top-4 detectors; stage 2 (CPU merge + COCO eval) is sahi_eval_job.pbs.
+#PBS -N jedi_sahi
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits \
+                              | sort -t, -k2 -nr | head -1 | cut -d, -f1 | tr -d ' ')
+PYV=$(python -c 'import sys; print(f"python{sys.version_info[0]}.{sys.version_info[1]}")')
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/nvidia/*/lib; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset JEDI_WORK=$HOME/Jedi/work JEDI_GPU_MEM_GB=32
+export HF_HOME=$HOME/Jedi/hf_cache
+echo "job $PBS_JOBID on $(hostname) | GPU $CUDA_VISIBLE_DEVICES | $(date)"
+python -u jedi_sahi.py --infer
+echo "finished: $(date)"

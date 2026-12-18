@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper and the J-EDI dataset."
+title: "A Controlled Benchmark of Convolutional, YOLO-Family and Transformer-Based Object Detectors for Deep-Sea Organism Detection on the J-EDI Dataset"
+authors:
+  - family-names: Khachi
+    given-names: Ayush
+    affiliation: "Jaypee University of Information Technology"
+  - family-names: Sharma
+    given-names: Suryansh
+    affiliation: "Jaypee University of Information Technology"
+license: MIT
+date-released: 2026-12-18
+references:
+  - type: dataset
+    title: "J-EDI Organism Detection Dataset (JODD)"
+    authors:
+      - family-names: Nishio
+        given-names: Takaki
+      - family-names: Kawae
+        given-names: Yuki
+    year: 2025
+    doi: 10.17596/0004035

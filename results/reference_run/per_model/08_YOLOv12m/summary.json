@@ -1,0 +1,579 @@
+{
+ "model": "YOLOv12m",
+ "family": "ultralytics",
+ "test": {
+  "model": "YOLOv12m",
+  "split": "test",
+  "AP": 0.45780849912830374,
+  "AP50": 0.6104633451224806,
+  "AP75": 0.5003270720137555,
+  "APs": 0.28881904414154763,
+  "APm": 0.48179869472471615,
+  "APl": 0.5105917100612637,
+  "AR1": 0.5589192253568651,
+  "AR10": 0.6724221093202744,
+  "AR100": 0.6826500716002927,
+  "ARs": 0.4477707067282065,
+  "ARm": 0.6819769864843989,
+  "ARl": 0.7623960194069533,
+  "AP_rare": 0.35279447820209126,
+  "AP_common": 0.48640829835387184,
+  "AP_frequent": 0.5590684496640923,
+  "AP50_rare": 0.45416121599496106,
+  "AP50_common": 0.644863308802669,
+  "AP50_frequent": 0.7742463840127064,
+  "AP_organisms_only": 0.45424565700659514,
+  "AP50_organisms_only": 0.6043200517862438,
+  "P@bestF1_macro": 0.7240584620337898,
+  "R@bestF1_macro": 0.5406852082302469,
+  "F1_macro": 0.6190783305906453,
+  "P@bestF1_micro": 0.7856029106029107,
+  "R@bestF1_micro": 0.6654193264362755,
+  "F1_micro": 0.7205339048782364,
+  "best_conf_threshold": 0.5,
+  "num_detections": 30008,
+  "tide": {
+   "main": {
+    "Cls": 19.624474914767788,
+    "Loc": 1.691555441937723,
+    "Both": 0.4892560204264811,
+    "Dupe": 0.23950448667291369,
+    "Bkg": 1.8321432062998824,
+    "Miss": 3.083193956135176
+   },
+   "special": {
+    "FalsePos": 24.943764497652936,
+    "FalseNeg": 8.555958112961505
+   }
+  }
+ },
+ "valid": {
+  "model": "YOLOv12m",
+  "split": "valid",
+  "AP": 0.4345980390340137,
+  "AP50": 0.5880318531169141,
+  "AP75": 0.4731077516504746,
+  "APs": 0.36245927456744853,
+  "APm": 0.40921839392541276,
+  "APl": 0.5320510801169627,
+  "AR1": 0.4800596792858262,
+  "AR10": 0.6003803853949479,
+  "AR100": 0.6214664186226123,
+  "ARs": 0.46573060161295454,
+  "ARm": 0.5866999928269775,
+  "ARl": 0.7280546766261992,
+  "AP_rare": 0.2919015230925008,
+  "AP_common": 0.4952193776480818,
+  "AP_frequent": 0.5373790195696226,
+  "AP50_rare": 0.40740055673747577,
+  "AP50_common": 0.647229684772515,
+  "AP50_frequent": 0.7461991373991662,
+  "AP_organisms_only": 0.4296017728748915,
+  "AP50_organisms_only": 0.5797226759108591,
+  "P@bestF1_macro": 0.753356945048149,
+  "R@bestF1_macro": 0.5035197001159891,
+  "F1_macro": 0.6036074649149048,
+  "P@bestF1_micro": 0.8079422382671481,
+  "R@bestF1_micro": 0.631489841986456,
+  "F1_micro": 0.7089008547498322,
+  "best_conf_threshold": 0.5,
+  "num_detections": 11188,
+  "tide": {
+   "main": {
+    "Cls": 17.179269101176956,
+    "Loc": 2.78567346188737,
+    "Both": 0.46489528202424424,
+    "Dupe": 0.2583942994853956,
+    "Bkg": 1.5434183806088058,
+    "Miss": 2.441517615371197
+   },
+   "special": {
+    "FalsePos": 22.02849785662542,
+    "FalseNeg": 9.3053023898145
+   }
+  }
+ },
+ "efficiency": {
+  "params_M": 20.152908,
+  "flops_input": "1x3x480x640",
+  "gflops": 52.2344832,
+  "gpu_load_before_benchmark": [
+   {
+    "index": 2,
+    "util_pct": 0,
+    "mem_used_MB": 1004,
+    "mem_total_MB": 81920
+   }
+  ],
+  "fp32": {
+   "precision": "fp32",
+   "latency_ms_mean": 8.132212199270725,
+   "latency_ms_std": 0.2824934634273703,
+   "latency_ms_median": 8.091581054031849,
+   "latency_ms_p95": 8.489264827221632,
+   "fps": 122.96777008471044,
+   "peak_gpu_mem_MB": 172.72705078125,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "n_rounds": 10,
+   "best_round": 9,
+   "rounds": [
+    {
+     "latency_ms_mean": 8.25639083981514,
+     "latency_ms_std": 0.30198073353394866,
+     "latency_ms_median": 8.239192888140678,
+     "latency_ms_p95": 8.62474050372839,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 35,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.227928569540381,
+     "latency_ms_std": 0.3867531103929782,
+     "latency_ms_median": 8.219427429139614,
+     "latency_ms_p95": 8.62707020714879,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 55,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.158335601910949,
+     "latency_ms_std": 0.37609229350431816,
+     "latency_ms_median": 8.123861625790596,
+     "latency_ms_p95": 8.538666553795338,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 62,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.379513071849942,
+     "latency_ms_std": 0.31650101848356893,
+     "latency_ms_median": 8.409281261265278,
+     "latency_ms_p95": 8.756113797426224,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 38,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.177837282419205,
+     "latency_ms_std": 0.33260686336552786,
+     "latency_ms_median": 8.177431300282478,
+     "latency_ms_p95": 8.525837305933237,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 55,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.138256166130304,
+     "latency_ms_std": 0.3157407526342187,
+     "latency_ms_median": 8.105755783617496,
+     "latency_ms_p95": 8.569583855569363,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 10,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.231061464175582,
+     "latency_ms_std": 0.35896079218501126,
+     "latency_ms_median": 8.222243748605251,
+     "latency_ms_p95": 8.638736419379711,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 61,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.386922553181648,
+     "latency_ms_std": 0.238528560930041,
+     "latency_ms_median": 8.39613564312458,
+     "latency_ms_p95": 8.72261980548501,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 43,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.228505412116647,
+     "latency_ms_std": 0.3520421064174547,
+     "latency_ms_median": 8.236859925091267,
+     "latency_ms_p95": 8.601751551032066,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 62,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.132212199270725,
+     "latency_ms_std": 0.2824934634273703,
+     "latency_ms_median": 8.091581054031849,
+     "latency_ms_p95": 8.489264827221632,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 61,
+       "mem_used_MB": 1194,
+       "mem_total_MB": 81920
+      }
+     ]
+    }
+   ]
+  },
+  "fp16": {
+   "precision": "fp16",
+   "latency_ms_mean": 8.49101873114705,
+   "latency_ms_std": 0.25797993362510785,
+   "latency_ms_median": 8.484705351293087,
+   "latency_ms_p95": 8.853319007903337,
+   "fps": 117.77149852841157,
+   "peak_gpu_mem_MB": 181.6181640625,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "n_rounds": 10,
+   "best_round": 2,
+   "rounds": [
+    {
+     "latency_ms_mean": 8.495119428262115,
+     "latency_ms_std": 0.3260597858974388,
+     "latency_ms_median": 8.491365239024162,
+     "latency_ms_p95": 8.841230906546116,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 52,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.643689062446356,
+     "latency_ms_std": 0.413886928488158,
+     "latency_ms_median": 8.600300177931786,
+     "latency_ms_p95": 9.125037491321564,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 53,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.49101873114705,
+     "latency_ms_std": 0.25797993362510785,
+     "latency_ms_median": 8.484705351293087,
+     "latency_ms_p95": 8.853319007903337,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 29,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.529763026162982,
+     "latency_ms_std": 0.3585742429365017,
+     "latency_ms_median": 8.513450622558594,
+     "latency_ms_p95": 8.910160046070814,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 0,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.560910103842616,
+     "latency_ms_std": 0.31430237187432924,
+     "latency_ms_median": 8.603566326200962,
+     "latency_ms_p95": 8.891836181282997,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 53,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.713496094569564,
+     "latency_ms_std": 0.3592583180710721,
+     "latency_ms_median": 8.740118704736233,
+     "latency_ms_p95": 9.05570164322853,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 52,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.627054877579212,
+     "latency_ms_std": 0.3495839274557681,
+     "latency_ms_median": 8.683156222105026,
+     "latency_ms_p95": 9.009499102830887,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 50,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.657429944723845,
+     "latency_ms_std": 0.3717772738291059,
+     "latency_ms_median": 8.648475632071495,
+     "latency_ms_p95": 9.077497944235802,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 52,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.642926653847098,
+     "latency_ms_std": 0.2547707636129931,
+     "latency_ms_median": 8.671583607792854,
+     "latency_ms_p95": 8.954105991870165,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 37,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 8.589546894654632,
+     "latency_ms_std": 0.35677389771635,
+     "latency_ms_median": 8.571299724280834,
+     "latency_ms_p95": 8.940450102090836,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 53,
+       "mem_used_MB": 1184,
+       "mem_total_MB": 81920
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "training": {
+  "framework": "ultralytics",
+  "weights_init": "yolo12m.pt",
+  "epochs": 100,
+  "epochs_run": 100,
+  "best_epoch": 78,
+  "imgsz": 640,
+  "batch": 16,
+  "batch_used": 16,
+  "gpus": 1,
+  "train_hours": 1.8167025580008824,
+  "train_segments": 1,
+  "ultralytics_native_test": {
+   "mAP50-95": 0.45710910659108456,
+   "mAP50": 0.6112074223305617,
+   "mAP75": 0.5000008895927235,
+   "precision": 0.712206065656934,
+   "recall": 0.5406245950772168
+  },
+  "ultralytics_native_valid": {
+   "mAP50-95": 0.4335362816977504,
+   "mAP50": 0.5882480875517864,
+   "mAP75": 0.47233860407516126,
+   "precision": 0.6828899553372813,
+   "recall": 0.5186973509259051
+  },
+  "prediction_export": "ultralytics val(save_json=True), multi-label NMS",
+  "hyperparameters": {
+   "task": "detect",
+   "mode": "train",
+   "model": "yolo12m.pt",
+   "data": "~/Jedi/work/yolo_data/data.yaml",
+   "epochs": 100,
+   "time": null,
+   "patience": 50,
+   "batch": 16,
+   "imgsz": 640,
+   "save": true,
+   "save_period": -1,
+   "cache": false,
+   "device": "0",
+   "workers": 4,
+   "project": "~/Jedi/work/runs",
+   "name": "08_YOLOv12m",
+   "exist_ok": true,
+   "pretrained": true,
+   "cls_remap": true,
+   "optimizer": "auto",
+   "verbose": true,
+   "seed": 42,
+   "deterministic": true,
+   "single_cls": false,
+   "rect": false,
+   "cos_lr": false,
+   "close_mosaic": 10,
+   "resume": false,
+   "amp": true,
+   "fraction": 1.0,
+   "profile": false,
+   "freeze": null,
+   "multi_scale": 0.0,
+   "compile": false,
+   "channels_last": null,
+   "overlap_mask": true,
+   "mask_ratio": 4,
+   "dropout": 0.0,
+   "val": true,
+   "split": "val",
+   "save_json": false,
+   "conf": null,
+   "iou": 0.7,
+   "max_det": 300,
+   "quantize": null,
+   "dnn": false,
+   "plots": true,
+   "nms": null,
+   "source": null,
+   "vid_stride": 1,
+   "stream_buffer": false,
+   "visualize": false,
+   "augment": false,
+   "agnostic_nms": false,
+   "classes": null,
+   "retina_masks": false,
+   "embed": null,
+   "show": false,
+   "save_frames": false,
+   "save_txt": false,
+   "save_conf": false,
+   "save_crop": false,
+   "show_labels": true,
+   "show_conf": true,
+   "show_boxes": true,
+   "line_width": null,
+   "format": "torchscript",
+   "optimize": false,
+   "dynamic": false,
+   "simplify": true,
+   "opset": null,
+   "workspace": null,
+   "lr0": 0.01,
+   "lrf": 0.01,
+   "momentum": 0.937,
+   "weight_decay": 0.0005,
+   "warmup_epochs": 3.0,
+   "warmup_momentum": 0.8,
+   "warmup_bias_lr": 0.1,
+   "distill_model": null,
+   "dis": 6.0,
+   "box": 7.5,
+   "cls": 0.5,
+   "cls_pw": 0.0,
+   "dfl": 1.5,
+   "pose": 12.0,
+   "kobj": 1.0,
+   "rle": 1.0,
+   "angle": 1.0,
+   "dlog": 1.0,
+   "dgrad": 0.5,
+   "dlam": 1.0,
+   "nbs": 64,
+   "hsv_h": 0.015,
+   "hsv_s": 0.7,
+   "hsv_v": 0.4,
+   "degrees": 0.0,
+   "translate": 0.1,
+   "scale": 0.5,
+   "shear": 0.0,
+   "perspective": 0.0,
+   "flipud": 0.0,
+   "fliplr": 0.5,
+   "bgr": 0.0,
+   "mosaic": 1.0,
+   "mixup": 0.0,
+   "cutmix": 0.0,
+   "copy_paste": 0.0,
+   "copy_paste_mode": "flip",
+   "auto_augment": "randaugment",
+   "erasing": 0.4,
+   "cfg": null,
+   "tracker": "tracktrack.yaml",
+   "save_dir": "~/Jedi/work/runs/08_YOLOv12m"
+  },
+  "hardware": "1 x NVIDIA A100-SXM4-80GB (shared node, RU cluster)"
+ },
+ "system": {
+  "python": "3.11.17",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpus": [
+   "NVIDIA A100-SXM4-80GB"
+  ],
+  "torchvision": "0.21.0+cu124",
+  "ultralytics": "8.4.183",
+  "transformers": "5.20.2",
+  "numpy": "2.4.6"
+ },
+ "smoke_test": false,
+ "pipeline_hours_this_job": 0.10381242798434363
+}

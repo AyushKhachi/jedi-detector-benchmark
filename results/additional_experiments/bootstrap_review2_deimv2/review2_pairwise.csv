@@ -1,0 +1,16 @@
+metric,model_a,model_b,diff,total_lo,total_hi,per_run,resolved
+AP,23_DEIMv2-M,19_YOLO26l,6.04,3.96,8.14,+5.9 +5.2 +7.0,True
+AP,23_DEIMv2-M,20_YOLO26x,5.82,3.44,8.21,+5.8 +6.7 +4.9,True
+AP,23_DEIMv2-M,13_RF-DETR-M,2.86,0.64,4.94,+3.0 +1.5 +4.0,True
+AP50,23_DEIMv2-M,19_YOLO26l,5.54,3.06,8.03,+5.9 +4.6 +6.1,True
+AP50,23_DEIMv2-M,20_YOLO26x,4.74,1.93,7.41,+4.4 +5.9 +3.9,True
+AP50,23_DEIMv2-M,13_RF-DETR-M,2.86,0.36,5.33,+2.8 +1.4 +4.4,True
+AP_rare,23_DEIMv2-M,19_YOLO26l,6.52,1.36,12.05,+8.1 +5.1 +6.4,True
+AP_rare,23_DEIMv2-M,20_YOLO26x,6.34,0.63,11.89,+6.8 +8.1 +4.1,True
+AP_rare,23_DEIMv2-M,13_RF-DETR-M,3.9,-1.77,9.36,+5.9 -0.5 +6.3,False
+AP_common,23_DEIMv2-M,19_YOLO26l,5.88,3.25,8.52,+4.2 +5.1 +8.3,True
+AP_common,23_DEIMv2-M,20_YOLO26x,5.49,3.26,7.8,+4.9 +6.0 +5.5,True
+AP_common,23_DEIMv2-M,13_RF-DETR-M,2.77,0.78,4.76,+1.3 +3.5 +3.5,True
+AP_frequent,23_DEIMv2-M,19_YOLO26l,5.62,4.52,6.72,+5.6 +5.3 +5.9,True
+AP_frequent,23_DEIMv2-M,20_YOLO26x,5.62,4.51,6.8,+5.9 +5.7 +5.2,True
+AP_frequent,23_DEIMv2-M,13_RF-DETR-M,1.54,0.53,2.6,+1.5 +1.3 +1.8,True

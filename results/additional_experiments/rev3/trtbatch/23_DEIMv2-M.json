@@ -1,0 +1,68 @@
+{
+ "folder": "23_DEIMv2-M",
+ "model": "DEIMv2-M",
+ "8": {
+  "median_ms": 21.726719856262207,
+  "p95_ms": 33.40600357055664,
+  "images_per_s": 368.21020627714273,
+  "io": {
+   "images": [
+    [
+     8,
+     3,
+     640,
+     640
+    ],
+    "torch.float32"
+   ],
+   "pred_logits": [
+    [
+     8,
+     300,
+     20
+    ],
+    "torch.float32"
+   ],
+   "pred_boxes": [
+    [
+     8,
+     300,
+     4
+    ],
+    "torch.float32"
+   ]
+  }
+ },
+ "32": {
+  "median_ms": 77.64684677124023,
+  "p95_ms": 106.45416755676268,
+  "images_per_s": 412.1223376176113,
+  "io": {
+   "images": [
+    [
+     32,
+     3,
+     640,
+     640
+    ],
+    "torch.float32"
+   ],
+   "pred_logits": [
+    [
+     32,
+     300,
+     20
+    ],
+    "torch.float32"
+   ],
+   "pred_boxes": [
+    [
+     32,
+     300,
+     4
+    ],
+    "torch.float32"
+   ]
+  }
+ }
+}

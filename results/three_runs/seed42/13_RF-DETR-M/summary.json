@@ -1,0 +1,167 @@
+{
+ "model": "RF-DETR-M",
+ "family": "rfdetr",
+ "test": {
+  "model": "RF-DETR-M",
+  "split": "test",
+  "AP": 0.5389626612928584,
+  "AP50": 0.6978276266498498,
+  "AP75": 0.5854855819314271,
+  "APs": 0.30493070476606804,
+  "APm": 0.5412084195382901,
+  "APl": 0.6228102262162853,
+  "AR1": 0.6054176234956761,
+  "AR10": 0.7732354965321511,
+  "AR100": 0.7931565118206936,
+  "ARs": 0.5734569931158747,
+  "ARm": 0.787392208428229,
+  "ARl": 0.8677219433194682,
+  "AP_rare": 0.42380126087036457,
+  "AP_common": 0.582119394844423,
+  "AP_frequent": 0.6311378482018462,
+  "AP50_rare": 0.52330659634894,
+  "AP50_common": 0.7614501345160769,
+  "AP50_frequent": 0.8403610564851599,
+  "AP_organisms_only": 0.5323063966568299,
+  "AP50_organisms_only": 0.6907088164185615,
+  "P@bestF1_macro": 0.7723981007299,
+  "R@bestF1_macro": 0.6076819333453847,
+  "F1_macro": 0.6802103635072788,
+  "P@bestF1_micro": 0.8440764331210191,
+  "R@bestF1_micro": 0.7292537970504073,
+  "F1_micro": 0.7824752002584496,
+  "best_conf_threshold": 0.52,
+  "num_detections": 244000,
+  "tide": {
+   "main": {
+    "Cls": 8.013047948914192,
+    "Loc": 1.4580533565873566,
+    "Both": 0.5146053529333727,
+    "Dupe": 0.18076926452476982,
+    "Bkg": 2.3382971988969103,
+    "Miss": 0.6870191335558644
+   },
+   "special": {
+    "FalsePos": 26.404968139446467,
+    "FalseNeg": 2.513957469491203
+   }
+  }
+ },
+ "valid": {
+  "model": "RF-DETR-M",
+  "split": "valid",
+  "AP": 0.5444411383437108,
+  "AP50": 0.7070547001653367,
+  "AP75": 0.6117095405739698,
+  "APs": 0.3661264017521217,
+  "APm": 0.5135515131653614,
+  "APl": 0.7170807115189255,
+  "AR1": 0.5543580166745994,
+  "AR10": 0.7289962522792206,
+  "AR100": 0.7552215304521585,
+  "ARs": 0.5161527255644902,
+  "ARm": 0.7124748758512227,
+  "ARl": 0.890509377031013,
+  "AP_rare": 0.4873390168902904,
+  "AP_common": 0.5540138508468053,
+  "AP_frequent": 0.6090677683735477,
+  "AP50_rare": 0.6158196146837301,
+  "AP50_common": 0.7203545243918048,
+  "AP50_frequent": 0.8135041010772366,
+  "AP_organisms_only": 0.5399129058553207,
+  "AP50_organisms_only": 0.7008384712220667,
+  "P@bestF1_macro": 0.6463050814254181,
+  "R@bestF1_macro": 0.7232205371534851,
+  "F1_macro": 0.6826029414436785,
+  "P@bestF1_micro": 0.7039305768249107,
+  "R@bestF1_micro": 0.7782167042889391,
+  "F1_micro": 0.7392120070059465,
+  "best_conf_threshold": 0.29,
+  "num_detections": 84700,
+  "tide": {
+   "main": {
+    "Cls": 13.144950839246192,
+    "Loc": 1.6925205998769712,
+    "Both": 0.30427129768169436,
+    "Dupe": 0.18410633581142122,
+    "Bkg": 1.5994256471105928,
+    "Miss": 0.9511025203975976
+   },
+   "special": {
+    "FalsePos": 22.845178036228944,
+    "FalseNeg": 4.44445650389919
+   }
+  }
+ },
+ "efficiency": {
+  "params_M": 33.435598,
+  "flops_input": "1x3x576x576",
+  "gflops": 78.46152192,
+  "gpu_load_before_benchmark": [
+   {
+    "index": 1,
+    "util_pct": 7,
+    "mem_used_MB": 2509,
+    "mem_total_MB": 81920
+   }
+  ],
+  "fp32": {
+   "precision": "fp32",
+   "latency_ms_mean": 17.186424685642123,
+   "latency_ms_std": 4.476153667702717,
+   "latency_ms_median": 16.884101554751396,
+   "latency_ms_p95": 25.273700896650546,
+   "fps": 58.18545848197384,
+   "peak_gpu_mem_MB": 217.52734375,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "fp16": {
+   "precision": "fp16",
+   "latency_ms_mean": 11.358693484216928,
+   "latency_ms_std": 4.750402432586796,
+   "latency_ms_median": 8.542145602405071,
+   "latency_ms_p95": 19.23229945823549,
+   "fps": 88.03829431523218,
+   "peak_gpu_mem_MB": 378.25537109375,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+ },
+ "training": {
+  "model_class": "RFDETRMedium",
+  "epochs": 50,
+  "batch_per_gpu": 8,
+  "grad_accum": 2,
+  "devices": 1,
+  "effective_batch": 16,
+  "lr": 0.0001,
+  "resolution": 576,
+  "train_hours": 1.8773862018850114,
+  "resumed_from": null,
+  "rfdetr_version": null,
+  "framework": "rfdetr",
+  "gpus": 1,
+  "wall_hours_incl_setup": 1.8815051337083182,
+  "train_segments": 1,
+  "best_checkpoint": "checkpoint_best_total.pth",
+  "label_offset": 1,
+  "best_epoch": 17,
+  "hardware": "1 x NVIDIA A100-SXM4-80GB (shared node, RU cluster)"
+ },
+ "system": {
+  "python": "3.11.17",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpus": [
+   "NVIDIA A100-SXM4-80GB"
+  ],
+  "torchvision": "0.21.0+cu124",
+  "ultralytics": "8.4.183",
+  "transformers": "5.20.2",
+  "numpy": "2.4.6"
+ },
+ "smoke_test": false,
+ "pipeline_hours_this_job": 0.038039795358975725
+}

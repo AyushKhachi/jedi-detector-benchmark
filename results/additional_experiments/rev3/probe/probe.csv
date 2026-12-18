@@ -1,0 +1,6 @@
+backbone,dim,balanced_acc,recall_rare,recall_common,recall_frequent,shark->fish_pct,ray->fish_pct
+DINOv2 ViT-S/14,384,70.2,60.3,70.9,83.0,41.9,27.8
+ResNet-50 (IN-1k),2048,54.0,36.2,54.3,78.3,80.6,44.4
+"HGNetv2-B2 (D-FINE-M, COCO)",1536,40.5,21.7,40.4,66.8,67.7,44.4
+YOLO26m backbone (COCO),512,43.4,27.7,44.6,63.6,61.3,55.6
+"ViT-Tiny+ DINOv3-distilled (DEIMv2-M, COCO)",256,41.1,26.9,43.7,56.7,32.3,27.8

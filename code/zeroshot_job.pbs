@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N zeroshot
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=32gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda; source activate jedi
+export YOLO_OFFLINE=1 PYTHONUTF8=1 PYTHONUNBUFFERED=1 HF_HOME=$HOME/Jedi/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset
+nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv
+python -u jedi_zeroshot.py ${ZS_MODELS:-gdino-tiny gdino-base owlv2-base}
+echo "finished: $(date)"

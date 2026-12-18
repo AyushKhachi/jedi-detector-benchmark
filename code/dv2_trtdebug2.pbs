@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N dv2_trtdbg2
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export PYTHONPATH=$HOME/Jedi/tools/ort PYTHONUNBUFFERED=1 JEDI_DATA_ROOT=$HOME/Jedi/Dataset/JediOrganismDetectionDataset
+M=$HOME/Jedi/work_trt/23_DEIMv2-M/model.onnx
+L=$PBS_O_WORKDIR/dv2_realdata.py
+B=/m/backbone/dinov3/blocks
+MARK="$B.0/Add_1_output_0 $B.3/Add_1_output_0 $B.7/Add_1_output_0 $B.11/Add_1_output_0 /m/backbone/convs.0/Conv_output_0 /m/backbone/convs.1/Conv_output_0 /m/backbone/convs.2/Conv_output_0 /m/encoder/fpn_blocks.1/cv4/act/Mul_output_0 /m/encoder/pan_blocks.0/cv4/act/Mul_output_0 /m/encoder/pan_blocks.1/cv4/act/Mul_output_0 pred_logits pred_boxes"
+echo "=== A: outputs only, real images, TF32 off"
+polygraphy run $M --trt --onnxrt --data-loader-script $L --atol 1e-2 --rtol 1e-2 --check-error-stat mean > dv2_dbg2_A.log 2>&1
+grep -E "Output: |Absolute Difference|PASSED|FAILED" dv2_dbg2_A.log | cut -c1-220
+echo "=== B: module boundaries marked, real images, TF32 off"
+polygraphy run $M --trt --onnxrt --data-loader-script $L --trt-outputs $MARK --onnx-outputs $MARK --atol 1e-2 --rtol 1e-2 --check-error-stat mean > dv2_dbg2_B.log 2>&1
+grep -E "Error Metrics|Absolute Difference|PASSED|FAILED" dv2_dbg2_B.log | cut -c1-220
+echo "finished: $(date)"

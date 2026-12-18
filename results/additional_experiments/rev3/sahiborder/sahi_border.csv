@@ -1,0 +1,26 @@
+folder,variant,AP,APs,ARs,tile_dets_dropped_pct,model
+09_YOLO26m,full,44.25,25.12,35.66,,YOLO26m
+09_YOLO26m,full+2x2 nms,36.36,23.39,45.78,,YOLO26m
+09_YOLO26m,full+2x2<32 nms,43.06,22.0,44.43,,YOLO26m
+10_RT-DETR-L,full,51.32,26.69,52.25,,RT-DETR-L
+10_RT-DETR-L,full+2x2 nms,42.69,24.52,50.07,,RT-DETR-L
+10_RT-DETR-L,full+2x2<32 nms,49.98,23.93,50.11,,RT-DETR-L
+15_D-FINE-M-tuned,full,49.63,26.09,55.68,,D-FINE-M
+15_D-FINE-M-tuned,full+2x2 nms,42.41,21.5,51.98,,D-FINE-M
+15_D-FINE-M-tuned,full+2x2<32 nms,47.65,20.98,52.69,,D-FINE-M
+13_RF-DETR-M,full,54.54,26.47,55.64,,RF-DETR-M
+13_RF-DETR-M,full+2x2 nms,44.19,24.12,52.19,,RF-DETR-M
+13_RF-DETR-M,full+2x2<32 nms,52.2,22.85,50.22,,RF-DETR-M
+23_DEIMv2-M,full,56.85,36.5,60.07,,DEIMv2-M
+23_DEIMv2-M,full+2x2 nms,47.51,30.08,57.78,,DEIMv2-M
+23_DEIMv2-M,full+2x2<32 nms,55.32,29.43,58.42,,DEIMv2-M
+09_YOLO26m,full+2x2 nms border-aware (tol 3px),43.95,28.68,45.63,63.03,YOLO26m
+09_YOLO26m,full+2x2 nms small border-aware (tol 3px),43.86,27.94,44.52,58.74,YOLO26m
+10_RT-DETR-L,full+2x2 nms border-aware (tol 3px),51.61,27.15,52.28,79.78,RT-DETR-L
+10_RT-DETR-L,full+2x2 nms small border-aware (tol 3px),51.17,26.84,51.59,70.98,RT-DETR-L
+15_D-FINE-M-tuned,full+2x2 nms border-aware (tol 3px),48.87,23.86,55.41,71.54,D-FINE-M
+15_D-FINE-M-tuned,full+2x2 nms small border-aware (tol 3px),48.86,23.57,55.4,56.29,D-FINE-M
+13_RF-DETR-M,full+2x2 nms border-aware (tol 3px),54.39,28.02,54.56,80.77,RF-DETR-M
+13_RF-DETR-M,full+2x2 nms small border-aware (tol 3px),53.72,27.03,53.11,77.99,RF-DETR-M
+23_DEIMv2-M,full+2x2 nms border-aware (tol 3px),56.29,32.91,59.46,63.47,DEIMv2-M
+23_DEIMv2-M,full+2x2 nms small border-aware (tol 3px),56.35,32.33,59.56,57.06,DEIMv2-M

@@ -1,0 +1,467 @@
+{
+ "model": "Deformable DETR R50",
+ "family": "transformers",
+ "test": {
+  "model": "Deformable DETR R50",
+  "split": "test",
+  "AP": 0.2363998642793109,
+  "AP50": 0.35768340729977954,
+  "AP75": 0.24633536037922574,
+  "APs": 0.04403937079103532,
+  "APm": 0.22204665135430746,
+  "APl": 0.366599776557426,
+  "AR1": 0.46050229753978456,
+  "AR10": 0.5910888190188001,
+  "AR100": 0.6156054755373287,
+  "ARs": 0.25352560006199043,
+  "ARm": 0.558154375898932,
+  "ARl": 0.768114070260669,
+  "AP_rare": 0.10405346176400429,
+  "AP_common": 0.29192953197356286,
+  "AP_frequent": 0.332837359489937,
+  "AP50_rare": 0.17110846947684585,
+  "AP50_common": 0.4132216365720935,
+  "AP50_frequent": 0.5300271534161846,
+  "AP_organisms_only": 0.2350658231487548,
+  "AP50_organisms_only": 0.35252461261132717,
+  "P@bestF1_macro": 0.6840419138835304,
+  "R@bestF1_macro": 0.30904174014274954,
+  "F1_macro": 0.42573956851912714,
+  "P@bestF1_micro": 0.617948717948718,
+  "R@bestF1_micro": 0.47743781642086724,
+  "F1_micro": 0.5386812363143865,
+  "best_conf_threshold": 0.41000000000000003,
+  "num_detections": 244000,
+  "tide": {
+   "main": {
+    "Cls": 10.1608589020586,
+    "Loc": 5.172450576964188,
+    "Both": 0.8821169822351038,
+    "Dupe": 0.233476699515748,
+    "Bkg": 2.5800366926781493,
+    "Miss": 2.1858299368977256
+   },
+   "special": {
+    "FalsePos": 46.80469804579637,
+    "FalseNeg": 7.223714282229999
+   }
+  }
+ },
+ "valid": {
+  "model": "Deformable DETR R50",
+  "split": "valid",
+  "AP": 0.2658559218509374,
+  "AP50": 0.37671306836175306,
+  "AP75": 0.29050688624615945,
+  "APs": 0.14564164707705626,
+  "APm": 0.24491659558026338,
+  "APl": 0.41095429317897436,
+  "AR1": 0.4157203431553856,
+  "AR10": 0.5329102617953442,
+  "AR100": 0.5628855579295063,
+  "ARs": 0.3133282268576386,
+  "ARm": 0.5067683035920336,
+  "ARl": 0.7079518365637218,
+  "AP_rare": 0.16929022617411263,
+  "AP_common": 0.3118384357535362,
+  "AP_frequent": 0.3274758735543341,
+  "AP50_rare": 0.22486582099625654,
+  "AP50_common": 0.42406607373703453,
+  "AP50_frequent": 0.5135344060729976,
+  "AP_organisms_only": 0.26760350538920724,
+  "AP50_organisms_only": 0.3748308343875767,
+  "P@bestF1_macro": 0.6384712132508689,
+  "R@bestF1_macro": 0.3628084989381325,
+  "F1_macro": 0.46269345007898144,
+  "P@bestF1_micro": 0.5749354005167958,
+  "R@bestF1_micro": 0.5022573363431151,
+  "F1_micro": 0.5361445778155289,
+  "best_conf_threshold": 0.35000000000000003,
+  "num_detections": 84700,
+  "tide": {
+   "main": {
+    "Cls": 8.367531358433439,
+    "Loc": 4.961099102914076,
+    "Both": 0.6503601638896583,
+    "Dupe": 0.27154520559893314,
+    "Bkg": 2.333939431238292,
+    "Miss": 3.60260466351923
+   },
+   "special": {
+    "FalsePos": 38.614461318803976,
+    "FalseNeg": 13.068830176854838
+   }
+  }
+ },
+ "efficiency": {
+  "params_M": 40.051418,
+  "flops_input": "480x640",
+  "gflops": 120.18972672,
+  "gpu_load_before_benchmark": [
+   {
+    "index": 2,
+    "util_pct": 0,
+    "mem_used_MB": 2706,
+    "mem_total_MB": 81920
+   }
+  ],
+  "fp32": {
+   "precision": "fp32",
+   "latency_ms_mean": 29.374584266915917,
+   "latency_ms_std": 0.8368158534965505,
+   "latency_ms_median": 29.221031814813614,
+   "latency_ms_p95": 30.03696864470839,
+   "fps": 34.04303498947839,
+   "peak_gpu_mem_MB": 605.27294921875,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "n_rounds": 10,
+   "best_round": 5,
+   "rounds": [
+    {
+     "latency_ms_mean": 29.38591626472771,
+     "latency_ms_std": 0.4521635368858755,
+     "latency_ms_median": 29.38319928944111,
+     "latency_ms_p95": 29.914134368300438,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 72,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.83817079104483,
+     "latency_ms_std": 0.9294069896359592,
+     "latency_ms_median": 29.663444496691227,
+     "latency_ms_p95": 31.186416279524565,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 55,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.733387315645814,
+     "latency_ms_std": 1.0448405944633608,
+     "latency_ms_median": 29.504376463592052,
+     "latency_ms_p95": 30.894676689058542,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 75,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.678129386156797,
+     "latency_ms_std": 0.9760089043291184,
+     "latency_ms_median": 29.486950486898422,
+     "latency_ms_p95": 30.910578463226546,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 76,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.683269811794162,
+     "latency_ms_std": 0.8819678107687255,
+     "latency_ms_median": 29.548928141593933,
+     "latency_ms_p95": 30.79114221036434,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 61,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.374584266915917,
+     "latency_ms_std": 0.8368158534965505,
+     "latency_ms_median": 29.221031814813614,
+     "latency_ms_p95": 30.03696864470839,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 79,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.74127841182053,
+     "latency_ms_std": 0.5475463014787666,
+     "latency_ms_median": 29.64860014617443,
+     "latency_ms_p95": 30.72053575888276,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 76,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.572890773415565,
+     "latency_ms_std": 0.8919882007253459,
+     "latency_ms_median": 29.42503336817026,
+     "latency_ms_p95": 30.581197794526815,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 79,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.524456821382046,
+     "latency_ms_std": 0.8263273691859604,
+     "latency_ms_median": 29.438011348247528,
+     "latency_ms_p95": 29.880883172154427,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 78,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 29.77466532960534,
+     "latency_ms_std": 0.8982444748498251,
+     "latency_ms_median": 29.61909770965576,
+     "latency_ms_p95": 30.83540191873908,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 57,
+       "mem_used_MB": 2706,
+       "mem_total_MB": 81920
+      }
+     ]
+    }
+   ]
+  },
+  "fp16": {
+   "precision": "fp16",
+   "latency_ms_mean": 26.81113195605576,
+   "latency_ms_std": 0.8575766267546288,
+   "latency_ms_median": 26.672168634831905,
+   "latency_ms_p95": 28.05039370432496,
+   "fps": 37.297940334597946,
+   "peak_gpu_mem_MB": 664.2265625,
+   "n_images": 200,
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "n_rounds": 10,
+   "best_round": 4,
+   "rounds": [
+    {
+     "latency_ms_mean": 27.21591731533408,
+     "latency_ms_std": 0.7608536470348937,
+     "latency_ms_median": 27.249434031546116,
+     "latency_ms_p95": 28.307487722486258,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 66,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.35151561908424,
+     "latency_ms_std": 0.9307238602821469,
+     "latency_ms_median": 27.217432856559753,
+     "latency_ms_p95": 28.45817506313324,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 74,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.287384634837508,
+     "latency_ms_std": 0.5712923474450073,
+     "latency_ms_median": 27.232174761593342,
+     "latency_ms_p95": 28.240849543362856,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 0,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.26601578295231,
+     "latency_ms_std": 0.8782951206480667,
+     "latency_ms_median": 27.131141163408756,
+     "latency_ms_p95": 28.338971454650164,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 64,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 26.81113195605576,
+     "latency_ms_std": 0.8575766267546288,
+     "latency_ms_median": 26.672168634831905,
+     "latency_ms_p95": 28.05039370432496,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 46,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.247191751375794,
+     "latency_ms_std": 0.8903678133305576,
+     "latency_ms_median": 27.049480937421322,
+     "latency_ms_p95": 28.535494673997164,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 58,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.33668627217412,
+     "latency_ms_std": 0.9156357115470306,
+     "latency_ms_median": 27.129650115966797,
+     "latency_ms_p95": 28.468446992337704,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 72,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.04867514781654,
+     "latency_ms_std": 0.818557999099319,
+     "latency_ms_median": 26.851625181734562,
+     "latency_ms_p95": 28.726278245449063,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 73,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.62606779113412,
+     "latency_ms_std": 1.0979623248892953,
+     "latency_ms_median": 27.55173109471798,
+     "latency_ms_p95": 28.997233323752855,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 68,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    },
+    {
+     "latency_ms_mean": 27.33766796067357,
+     "latency_ms_std": 1.2568616105860568,
+     "latency_ms_median": 27.161219157278538,
+     "latency_ms_p95": 28.538386058062308,
+     "gpu_load": [
+      {
+       "index": 2,
+       "util_pct": 73,
+       "mem_used_MB": 2718,
+       "mem_total_MB": 81920
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "training": {
+  "model": "deformable_detr",
+  "recipe": {
+   "epochs": 50,
+   "batch": 8,
+   "opt": "adamw",
+   "lr": 0.0002,
+   "ref_bs": 32,
+   "wd": 0.0001,
+   "milestones": [
+    40
+   ],
+   "clip": 0.1,
+   "warmup": 300
+  },
+  "lr": 5e-05,
+  "total_batch": 8,
+  "world_size": 1,
+  "epochs_run": 50,
+  "best_epoch": 42,
+  "best_val_AP": 0.265740261478885,
+  "train_hours": 3.816896153754658,
+  "amp": true,
+  "resumed": true,
+  "train_min_sizes": null,
+  "augmentation": "horizontal flip",
+  "framework": "transformers",
+  "gpus": 1,
+  "wall_hours_incl_setup": 3.835146732926369,
+  "train_segments": 2,
+  "checkpoint": "SenseTime/deformable-detr",
+  "hardware": "1 x NVIDIA A100-SXM4-80GB (shared node, RU cluster)"
+ },
+ "system": {
+  "python": "3.11.17",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpus": [
+   "NVIDIA A100-SXM4-80GB"
+  ],
+  "torchvision": "0.21.0+cu124",
+  "ultralytics": "8.4.183",
+  "transformers": "5.20.2",
+  "numpy": "2.4.6"
+ },
+ "smoke_test": false,
+ "pipeline_hours_this_job": 0.14003759423891704
+}

@@ -1,0 +1,23 @@
+TensorRT notes (2026-12-17/18)
+
+1. Stream fix. Until 2026-12-17, jedi_trt.TRTEngine ran the engine on its own CUDA stream without waiting for the
+   input copy queued on the default stream, so engine *accuracy* evaluations could read a partly written input.
+   Latency timings were not affected. All engines evaluated through TRTEngine were re-evaluated after the fix
+   (acc_streamfix.json):
+     RF-DETR-M  FP32 54.54, FP16 54.46 AP (torch 54.45)  -> the earlier "FP16 loses 1.0 AP" (53.4) was an artefact;
+                mixed-precision engines (rev3/rfmixed) all 54.4-54.5.
+     D-FINE-M   FP32 49.59, FP16 49.61 (torch 49.64)     -> unchanged.
+     DEIMv2-M   FP32 (default TF32 build) 56.87 (torch 56.88); plain FP16 18.49; FP16 with normalisation, softmax,
+                reduction, Pow, Sqrt and Erf layers in FP32: 56.76 (job 20363: 56.74) -> used in the paper.
+   Pre-fix values are kept in _before_streamfix/ and under "accuracy_test_before_streamfix" / "AP_before_streamfix".
+
+2. DEIMv2-M latency in the paper (Table "tab:trt", batched throughput) comes from dv2_timing.json (job 20366):
+   20 interleaved rounds of 250 iterations on a shared GPU together with the RF-DETR-M and YOLO26m FP16 engines
+   (anchors reproduced 1.86 / 1.76 ms vs published 1.88 / 1.78 ms); best round reported:
+     eager FP32 13.58, eager FP16 12.99, TRT FP32 6.35, TRT FP16 2.92 ms; batch 8 9.14 ms (875 img/s),
+     batch 32 30.96 ms (1034 img/s).
+   The "graph" timings in 23_DEIMv2-M.json and rev3/trtbatch/23_DEIMv2-M.json (job 20363) were disturbed by another
+   tenant taking over the GPU mid-run and are NOT used; their accuracy entries are valid.
+
+3. dv2fix/dv2fix.json: diagnostic variants (built with TF32 off); its AP values predate the stream fix and are
+   superseded by acc_streamfix.json; its timings were taken on a busy GPU.

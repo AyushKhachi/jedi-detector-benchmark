@@ -1,0 +1,77 @@
+#!/bin/bash
+# Re-time all models (FP32 + FP16 latency, batch 1) on quiet A100s. No retraining: training, predictions and
+# metrics come from the cache, only efficiency.json is measured again (the shared-GPU numbers are kept as
+# efficiency_shared_gpu.json). Each model waits for any quiet GPU (all 8 are identical A100-SXM4-80GB) and is
+# timed in JEDI_LAT_ROUNDS rounds; the least disturbed round is reported. A model that finds no quiet GPU within
+# JEDI_QUIET_WAIT_MIN keeps its old numbers and is listed as SKIPPED (rerun it with JEDI_MODELS).
+# Afterwards the cross-model comparison is rebuilt.
+#   qsub latency_job.pbs                                   # all 13 models
+#   qsub -v JEDI_MODELS="10+13" latency_job.pbs            # a subset
+#   qsub -v JEDI_QUIET_UTIL=20 latency_job.pbs             # accept a busier GPU (default: <= 5 % utilisation)
+#PBS -N jedi_latency
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+cd $PBS_O_WORKDIR
+module load anaconda3/anaconda
+source activate jedi
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+PYV=$(python -c 'import sys; print(f"python{sys.version_info[0]}.{sys.version_info[1]}")')
+for d in $CONDA_PREFIX/lib/$PYV/site-packages/nvidia/*/lib; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+
+export PYTHONUTF8=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLBACKEND=Agg
+export JEDI_DATA_ROOT=${JEDI_DATA_ROOT:-$HOME/Jedi/Dataset/JediOrganismDetectionDataset}
+export JEDI_WORK=${JEDI_WORK:-$HOME/Jedi/work}
+export JEDI_RESULTS=${JEDI_RESULTS:-$HOME/Jedi/Result/models}
+export JEDI_GPU_MEM_GB=${JEDI_GPU_MEM_GB:-32}
+export JEDI_WORKERS=4
+export HF_HOME=${HF_HOME:-$HOME/Jedi/hf_cache}
+export JEDI_LAT_ROUNDS=${JEDI_LAT_ROUNDS:-10} JEDI_LAT_GAP_S=${JEDI_LAT_GAP_S:-15}
+WAIT_MIN=${JEDI_QUIET_WAIT_MIN:-90}    # per model (13 x (90 + ~10) min fits in 24 h)
+QUIET_UTIL=${JEDI_QUIET_UTIL:-5}          # a GPU counts as quiet at <= this % utilisation ...
+QUIET_MEM=${JEDI_QUIET_MEM_MB:-2000}      # ... and <= this much memory used by others
+RUN=$HOME/Jedi/Result/runs/$(date +%Y%m%d_%H%M)_job${PBS_JOBID%%.*}_latency
+mkdir -p $RUN/logs
+exec > >(tee -a "$RUN/run.log") 2>&1
+
+gpus() { nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | tr -d ' '; }
+# quietest GPU that meets the thresholds, or nothing
+quiet_gpu() { gpus | awk -F, -v u=$QUIET_UTIL -v m=$QUIET_MEM '$2<=u && $3<=m' | sort -t, -k2,2n -k3,3n | head -1 | cut -d, -f1; }
+# wait (up to $1 minutes) until GPU $2 (or, if $2 is empty, any GPU) is quiet; prints the GPU index
+wait_quiet() {
+    local limit=$1 want=$2 g
+    for ((t = 0; t <= limit; t += 2)); do
+        if [ -z "$want" ]; then g=$(quiet_gpu); else
+            g=$(gpus | awk -F, -v i=$want -v u=$QUIET_UTIL -v m=$QUIET_MEM '$1==i && $2<=u && $3<=m {print $1}'); fi
+        [ -n "$g" ] && { echo $g; return 0; }
+        sleep 120
+    done
+    return 1
+}
+
+echo "job $PBS_JOBID on $(hostname) | quiet = util <= $QUIET_UTIL % and mem <= $QUIET_MEM MB | $(date)"
+nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv
+
+MODELS=$(python -c "
+import json, os; R = [m['folder'] for m in json.load(open('models.json'))]
+sel = os.environ.get('JEDI_MODELS', 'all').replace(',', '+').split('+')
+print(' '.join(R if sel == ['all'] else [f for f in R if any(f.startswith(t.zfill(2) + '_') if t.isdigit() else f.startswith(t) for t in sel)]))")
+for m in $MODELS; do
+    [ -f $JEDI_RESULTS/$m/summary.json ] || { echo "$(date '+%F %T') SKIPPED $m: not trained/evaluated yet (no summary.json)"; SKIPPED="$SKIPPED $m"; continue; }
+    GPU=$(wait_quiet $WAIT_MIN) || { echo "$(date '+%F %T') SKIPPED $m: no quiet GPU within $WAIT_MIN min, old numbers kept"; SKIPPED="$SKIPPED $m"; continue; }
+    export CUDA_VISIBLE_DEVICES=$GPU
+    eff=$JEDI_WORK/runs/$m/efficiency.json
+    [ -f $eff ] && [ ! -f $JEDI_WORK/runs/$m/efficiency_shared_gpu.json ] && cp $eff $JEDI_WORK/runs/$m/efficiency_shared_gpu.json
+    rm -f $eff
+    echo "$(date '+%F %T') START $m | $(gpus | grep "^$GPU,")"
+    python -u run_benchmark.py --model $m --work $JEDI_WORK --results $JEDI_RESULTS --force > $RUN/logs/$m.log 2>&1
+    rc=$?
+    [ $rc -ne 0 ] && [ ! -f $eff ] && cp $JEDI_WORK/runs/$m/efficiency_shared_gpu.json $eff 2>/dev/null   # keep the old numbers
+    echo "$(date '+%F %T') END   $m (exit $rc) | $(grep -E '^\[fp(32|16)\]|FP16 benchmark skipped' $RUN/logs/$m.log | tr '\n' ' ')"
+done
+
+[ -n "$SKIPPED" ] && echo "SKIPPED (rerun with qsub -v JEDI_MODELS=...):$SKIPPED"
+python -u jedi_compare.py --results $JEDI_RESULTS --out $RUN/comparison
+echo "finished: $(date). Comparison with quiet-GPU timings: $RUN/comparison"
