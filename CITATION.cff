@@ -11,6 +11,8 @@ authors:
 license: MIT
 date-released: 2026-12-18
 version: 1.0.1
+doi: 10.5281/zenodo.25391853
+repository-code: "https://github.com/AyushKhachi/jedi-detector-benchmark"
 references:
   - type: dataset
     title: "J-EDI Organism Detection Dataset (JODD)"

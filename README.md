@@ -1,5 +1,7 @@
 # A controlled benchmark of object detectors for deep-sea organism detection (J-EDI)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25391853.svg)](https://doi.org/10.5281/zenodo.25391853)
+
 Code, configurations and results for the paper
 
 > A. Khachi and S. Sharma. *A Controlled Benchmark of Convolutional, YOLO-Family and Transformer-Based Object
